@@ -279,7 +279,7 @@ function compute(){
 }
 function info(){
   const d = STQ?.completedAt ? new Date(STQ.completedAt) : null;
-  const name = [PART?.data?.fname, PART?.data?.lname].filter(Boolean).join(' ');
+  const name = PART?.data?.nickname || '';
   return { pid: STQ?.participantID || PART?.participantID || '—',
            date: d ? d.toLocaleDateString(lang==='fa'?'fa-IR':lang==='ar'?'ar':lang, {year:'numeric',month:'long',day:'numeric'}) : '—',
            name };

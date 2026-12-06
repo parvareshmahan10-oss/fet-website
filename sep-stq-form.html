@@ -1436,10 +1436,10 @@ let checkedConcerns = new Set();
 const TOTAL = 144;
 const PARTICIPANT_KEY = 'fet_participant';
 const DEV_MODE = true; // ← set false before going live
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_QoQh4teOVYY_GvLldYKXrzXQ1acOSvAmEJJAkkOgzO4q5VlyY3ro1ncjqC3_clqC9g/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBELLDjEiCApI85nDOnmA9UGnBMnJa8IrRbn0pc0mSPznmWAJGj1Xme4FolMsIZ0V11A/exec";
 // Part 1 done? participant-info.html clears fet_participant on submit and keeps only fet_active_session
 function hasParticipantInfo(){
-  const p=getParticipant(); if(p&&p.data&&p.data.fname) return true;
+  const p=getParticipant(); if(p&&p.data&&p.data.nickname) return true;
   try{ const s=JSON.parse(localStorage.getItem('fet_active_session')||'null'); return !!(s&&s.participantID); }catch(e){ return false; }
 }
 function getParticipant(){ try{ const r=localStorage.getItem(PARTICIPANT_KEY); return r?JSON.parse(r):null; }catch(e){return null;} }
@@ -1464,8 +1464,50 @@ function saveProgress(){
     radioSelections, checkedConcerns: [...checkedConcerns],
     phase: document.getElementById('qContainer').classList.contains('active') ? 'q' : 'demo'
   }));
+  scheduleServerProgress();
 }
 function clearProgress(){ localStorage.removeItem(SEP_KEY); }
+
+/* ── DEVICE ID + SERVER PROGRESS (continue on another device) ── */
+function getDeviceId(){
+  try{
+    let d = localStorage.getItem('fet_device_id');
+    if(!/^D-[A-Za-z0-9]{12}$/.test(d||'')){
+      const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+      const r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(12)) : Array.from({length:12},()=>Math.floor(Math.random()*256));
+      d = 'D-' + Array.from(r, x=>A[x % A.length]).join('');
+      localStorage.setItem('fet_device_id', d);
+    }
+    return d;
+  }catch(e){ return ''; }
+}
+function sessionPid(){
+  try{ const s=JSON.parse(localStorage.getItem('fet_active_session')||'null'); return (s&&s.participantID)||''; }catch(e){ return ''; }
+}
+let _srvTimer = null, _srvDone = false;
+function sendServerProgress(){
+  const pid = sessionPid(); if(!pid || _srvDone) return;
+  let progress = null; try{ progress = JSON.parse(localStorage.getItem('sep_stq_progress')||'null'); }catch(e){}
+  if(!progress) return;
+  const body = new URLSearchParams();
+  body.append('payload', JSON.stringify({ form:'PROGRESS', test:'sep', participantID:pid, deviceId:getDeviceId(), progress }));
+  try{
+    if(navigator.sendBeacon){
+      const blob = new Blob([body.toString()], {type:'application/x-www-form-urlencoded;charset=UTF-8'});
+      if(navigator.sendBeacon(GOOGLE_SCRIPT_URL, blob)) return;
+    }
+  }catch(e){}
+  try{ fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body.toString(),keepalive:true}); }catch(e){}
+}
+function scheduleServerProgress(){
+  if(_srvTimer || _srvDone) return;
+  _srvTimer = setTimeout(()=>{ _srvTimer = null; sendServerProgress(); }, 15000);
+}
+function stopServerProgress(){ _srvDone = true; if(_srvTimer){ clearTimeout(_srvTimer); _srvTimer = null; } }
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState === 'hidden' && _srvTimer){ clearTimeout(_srvTimer); _srvTimer = null; sendServerProgress(); }
+});
+
 function checkSaved(){
   // Always show the language modal — never auto-start
   // Just pre-select language and optionally show resume block
@@ -1770,6 +1812,7 @@ document.addEventListener('keydown', e => {
 
 let hasSubmittedSEPToSheets = false;
 function submitSEPToSheets(){
+  stopServerProgress();                       // the final submit replaces progress saves
   sepEndTime = Date.now();
   const durationMin = sepStartTime
     ? Math.round((sepEndTime - sepStartTime) / 60000 * 10) / 10
@@ -1794,6 +1837,7 @@ function submitSEPToSheets(){
     testStartTime:   sepStartTime ? new Date(sepStartTime).toISOString() : null,
     testEndTime:     new Date(sepEndTime).toISOString(),
     testDurationMin: durationMin,
+    deviceId: getDeviceId(),
     submittedAt: new Date().toISOString()
   };
   // Keep the finished answers in this browser for results.html

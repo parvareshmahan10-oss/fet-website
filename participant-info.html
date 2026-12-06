@@ -99,6 +99,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;
 [dir=rtl] .fi,[dir=rtl] .fs{font-family:'Vazirmatn','Noto Sans Arabic',sans-serif;letter-spacing:0}
 textarea.fi{resize:vertical;min-height:72px}
 
+/* NICKNAME + RESUME */
+.span2{grid-column:span 2}
+.fi.nick-in{letter-spacing:.08em;font-weight:700}
+.nick-hint{font-size:.76rem;color:var(--muted);line-height:1.5}
+.nick-status{font-size:.8rem;font-weight:700;min-height:1.1em;line-height:1.5}
+.nick-status.ok{color:var(--accent)}
+.nick-status.bad{color:#b3392f}
+.nick-status.wait{color:var(--muted);font-weight:400}
+.nick-sugg{display:inline-block;margin-inline-start:.4rem;border:2px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:.15rem .6rem;font:700 .8rem Arial,Helvetica,sans-serif;cursor:pointer}
+.nick-sugg:hover{background:rgba(42,102,68,.08)}
+.resume-card{border:2px dashed var(--accent);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1.1rem;background:rgba(42,102,68,.04)}
+.resume-toggle{background:none;border:none;color:var(--accent);font:700 .92rem Arial,Helvetica,sans-serif;cursor:pointer;padding:0;text-align:start}
+.resume-body{display:none;margin-top:.8rem}
+.resume-card.open .resume-body{display:block}
+.resume-row{display:grid;grid-template-columns:1fr 1fr auto;gap:.7rem;align-items:end}
+.resume-go{border:none;border-radius:10px;background:var(--accent);color:#fff;font:700 .9rem Arial,Helvetica,sans-serif;padding:.8rem 1.1rem;cursor:pointer}
+.resume-go:disabled{opacity:.5;cursor:default}
+[dir=rtl] .resume-toggle,[dir=rtl] .resume-go,[dir=rtl] .nick-sugg,[dir=rtl] .nick-hint,[dir=rtl] .nick-status{font-family:'Vazirmatn','Noto Sans Arabic',sans-serif}
+@media(max-width:700px){.span2{grid-column:1}.resume-row{grid-template-columns:1fr}}
+
 /* RADIO */
 .rg{display:flex;gap:.5rem}
 .ro{flex:1;text-align:center;border:2px solid var(--line);border-radius:10px;padding:.7rem .4rem;cursor:pointer;color:var(--muted);transition:.2s;font-size:.9rem;font-weight:600;line-height:1.3}
@@ -285,13 +305,29 @@ html,body{overflow-x:hidden;max-width:100%}
     <p class="page-subtitle" id="pgSub">Your background integrates with your temperament profile. Fill once — applies to both assessments.</p>
   </div>
 
+  <!-- RESUME (continue on another device / browser) -->
+  <div class="resume-card" id="resumeCard">
+    <button type="button" class="resume-toggle" id="resumeToggle" onclick="document.getElementById('resumeCard').classList.toggle('open')">Already started? Continue where you left off →</button>
+    <div class="resume-body">
+      <p class="nick-hint" id="resumeHint" style="margin-bottom:.7rem">Enter your nickname and date of birth to continue on this device.</p>
+      <div class="resume-row">
+        <div class="field"><label class="lbl" id="l-rNick">Nickname</label><input class="fi nick-in" id="r-nick" type="text" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label class="lbl" id="l-rDob">Date of Birth</label><input class="fi" id="r-dob" type="date"></div>
+        <button type="button" class="resume-go" id="resumeGo" onclick="doResume()">Continue</button>
+      </div>
+      <div class="nick-status" id="resumeStatus" style="margin-top:.5rem"></div>
+    </div>
+  </div>
+
   <!-- S1: PERSONAL -->
   <div class="fsec">
     <div class="sec-head" id="s1h">Personal</div>
     <div class="fg3">
       <div class="field"><label class="lbl" id="l-id">Participant ID</label><input class="fi" id="i-id" type="text" placeholder="e.g. P001"></div>
-      <div class="field"><label class="lbl" id="l-fname">First Name(s)</label><input class="fi" id="i-fname" type="text" autocomplete="given-name"></div>
-      <div class="field"><label class="lbl" id="l-lname">Last Name</label><input class="fi" id="i-lname" type="text" autocomplete="family-name"></div>
+      <div class="field span2"><label class="lbl" id="l-nickname">Nickname (10 characters)</label><input class="fi nick-in" id="i-nickname" type="text" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. Superman21">
+        <div class="nick-hint" id="nickHint">Exactly 10 letters or numbers, no character 3 times in a row. Not your real name. You will use it with your date of birth to continue later.</div>
+        <div class="nick-status" id="nickStatus"></div>
+      </div>
     </div>
     <div class="fg4" style="margin-top:.85rem">
       <div class="field"><label class="lbl" id="l-gender">Gender</label>
@@ -1124,7 +1160,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script>
 const PARTICIPANT_KEY = 'fet_participant';
 const DEV_MODE = true; // ← set false before going live
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_QoQh4teOVYY_GvLldYKXrzXQ1acOSvAmEJJAkkOgzO4q5VlyY3ro1ncjqC3_clqC9g/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBELLDjEiCApI85nDOnmA9UGnBMnJa8IrRbn0pc0mSPznmWAJGj1Xme4FolMsIZ0V11A/exec";
 
 // ─── PARTICIPANT ID GENERATOR ───
 function generateParticipantID(){
@@ -1271,7 +1307,7 @@ const T = {
 
 // ─── ALL TEXT FIELD IDs ───
 const FIDS = [
-  'id','fname','lname','dob','age','pob','nat','langs','immigrated','immigYear','immigFrom','immigTo','immigAge','birthNat',
+  'id','nickname','dob','age','pob','nat','langs','immigrated','immigYear','immigFrom','immigTo','immigAge','birthNat',
   'fatherAge','motherAge','birthNum','sibTotal','fatherProf','motherProf','relParents','relParYou','relParSib','relSibYou',
   'marital','maritalHow','partnerAge','partnerOcc','pets','numPets','living','edu','eduYears','grade1','grade2','grade3','hobbyPre','hobbyNow',
   'weight','height','blood','traumas','ses','alcohol','alcoholAmount','smoking','drugs','drugName','drugAmount','drugWhen',
@@ -1289,6 +1325,236 @@ const checkedConcerns = new Set();
 const checkedConsent = new Set();
 
 function getSaved(){ try{ const r=localStorage.getItem(PARTICIPANT_KEY); return r?JSON.parse(r):null; }catch(e){return null;} }
+
+// ─── NICKNAME · DEVICE ID · RESUME · SERVER PROGRESS ───
+const NICK_T = {
+  en:{ hint:'Exactly 10 letters or numbers, no character 3 times in a row. Not your real name. You will use it with your date of birth to continue later.',
+       len:n=>`${n}/10 characters`, chars:'Only letters (A–Z) and numbers (0–9).', triple:'No character 3 times in a row.',
+       checking:'Checking…', free:'✓ Available', claimed:'✓ Saved — remember this nickname and your date of birth.',
+       taken:'This nickname (or a very similar one) is already taken.', use:s=>`Use ${s}`, needDob:'✓ Available — now enter your date of birth to save it.',
+       net:'Could not check right now. Please try again.', locked:'This nickname is already registered with different details.',
+       mustNick:'Please choose an available 10-character nickname and enter your date of birth before continuing.',
+       rToggle:'Already started? Continue where you left off →', rHint:'Enter your nickname and date of birth to continue on this device.',
+       rNick:'Nickname', rDob:'Date of Birth', rGo:'Continue', rWait:'Looking for your session…',
+       rNotFound:'No session found with this nickname and date of birth.', rTooMany:'Too many attempts. Please try again in an hour.',
+       rFill:'Please enter your 10-character nickname and date of birth.' },
+  fa:{ hint:'دقیقاً ۱۰ حرف یا عدد، بدون تکرار یک کاراکتر ۳ بار پشت سر هم. اسم واقعی‌تان نباشد. بعداً برای ادامه، همراه تاریخ تولدتان از آن استفاده می‌کنید.',
+       len:n=>`${n}/۱۰ کاراکتر`, chars:'فقط حروف انگلیسی (A–Z) و اعداد (0–9).', triple:'یک کاراکتر نباید ۳ بار پشت سر هم بیاید.',
+       checking:'در حال بررسی…', free:'✓ آزاد است', claimed:'✓ ذخیره شد — این نام مستعار و تاریخ تولدتان را به خاطر بسپارید.',
+       taken:'این نام مستعار (یا نامی خیلی شبیه به آن) قبلاً گرفته شده است.', use:s=>`استفاده از ${s}`, needDob:'✓ آزاد است — حالا تاریخ تولدتان را وارد کنید تا ذخیره شود.',
+       net:'الان امکان بررسی نیست. لطفاً دوباره تلاش کنید.', locked:'این نام مستعار با اطلاعات دیگری ثبت شده است.',
+       mustNick:'لطفاً پیش از ادامه، یک نام مستعار ۱۰ کاراکتری آزاد انتخاب کنید و تاریخ تولدتان را وارد کنید.',
+       rToggle:'قبلاً شروع کرده‌اید؟ از همان‌جا ادامه دهید ←', rHint:'برای ادامه در این دستگاه، نام مستعار و تاریخ تولدتان را وارد کنید.',
+       rNick:'نام مستعار', rDob:'تاریخ تولد', rGo:'ادامه', rWait:'در حال پیدا کردن جلسه‌ی شما…',
+       rNotFound:'جلسه‌ای با این نام مستعار و تاریخ تولد پیدا نشد.', rTooMany:'تعداد تلاش‌ها زیاد بود. لطفاً یک ساعت دیگر دوباره امتحان کنید.',
+       rFill:'لطفاً نام مستعار ۱۰ کاراکتری و تاریخ تولدتان را وارد کنید.' },
+  ar:{ hint:'10 أحرف أو أرقام بالضبط، دون تكرار الحرف نفسه 3 مرات متتالية. ليس اسمك الحقيقي. ستستخدمه مع تاريخ ميلادك للمتابعة لاحقاً.',
+       len:n=>`${n}/10 أحرف`, chars:'أحرف إنجليزية (A–Z) وأرقام (0–9) فقط.', triple:'لا تكرر الحرف نفسه 3 مرات متتالية.',
+       checking:'جارٍ التحقق…', free:'✓ متاح', claimed:'✓ تم الحفظ — تذكّر هذا الاسم المستعار وتاريخ ميلادك.',
+       taken:'هذا الاسم المستعار (أو اسم مشابه جداً) مستخدم بالفعل.', use:s=>`استخدم ${s}`, needDob:'✓ متاح — أدخل الآن تاريخ ميلادك لحفظه.',
+       net:'تعذّر التحقق الآن. يرجى المحاولة مرة أخرى.', locked:'هذا الاسم المستعار مسجّل ببيانات مختلفة.',
+       mustNick:'يرجى اختيار اسم مستعار متاح من 10 أحرف وإدخال تاريخ ميلادك قبل المتابعة.',
+       rToggle:'بدأت من قبل؟ تابع من حيث توقفت ←', rHint:'أدخل اسمك المستعار وتاريخ ميلادك للمتابعة على هذا الجهاز.',
+       rNick:'الاسم المستعار', rDob:'تاريخ الميلاد', rGo:'متابعة', rWait:'جارٍ البحث عن جلستك…',
+       rNotFound:'لم يتم العثور على جلسة بهذا الاسم المستعار وتاريخ الميلاد.', rTooMany:'محاولات كثيرة. يرجى المحاولة بعد ساعة.',
+       rFill:'يرجى إدخال اسمك المستعار المكوّن من 10 أحرف وتاريخ ميلادك.' },
+  ru:{ hint:'Ровно 10 латинских букв или цифр, без одного символа 3 раза подряд. Не ваше настоящее имя. Вместе с датой рождения он понадобится, чтобы продолжить позже.',
+       len:n=>`${n}/10 символов`, chars:'Только латинские буквы (A–Z) и цифры (0–9).', triple:'Один символ не может повторяться 3 раза подряд.',
+       checking:'Проверка…', free:'✓ Свободен', claimed:'✓ Сохранено — запомните псевдоним и дату рождения.',
+       taken:'Этот псевдоним (или очень похожий) уже занят.', use:s=>`Использовать ${s}`, needDob:'✓ Свободен — теперь введите дату рождения, чтобы сохранить его.',
+       net:'Сейчас не удалось проверить. Попробуйте ещё раз.', locked:'Этот псевдоним уже зарегистрирован с другими данными.',
+       mustNick:'Перед продолжением выберите свободный псевдоним из 10 символов и введите дату рождения.',
+       rToggle:'Уже начинали? Продолжите с того места, где остановились →', rHint:'Введите псевдоним и дату рождения, чтобы продолжить на этом устройстве.',
+       rNick:'Псевдоним', rDob:'Дата рождения', rGo:'Продолжить', rWait:'Ищем вашу сессию…',
+       rNotFound:'Сессия с таким псевдонимом и датой рождения не найдена.', rTooMany:'Слишком много попыток. Попробуйте через час.',
+       rFill:'Введите псевдоним из 10 символов и дату рождения.' }
+};
+function NT(){ return NICK_T[lang] || NICK_T.en; }
+
+function getDeviceId(){
+  try{
+    let d = localStorage.getItem('fet_device_id');
+    if(!/^D-[A-Za-z0-9]{12}$/.test(d||'')){
+      const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+      const r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(12)) : Array.from({length:12},()=>Math.floor(Math.random()*256));
+      d = 'D-' + Array.from(r, x=>A[x % A.length]).join('');
+      localStorage.setItem('fet_device_id', d);
+    }
+    return d;
+  }catch(e){ return ''; }
+}
+
+// POST that returns JSON (simple request: no CORS preflight)
+async function apiPost(payload){
+  const body = new URLSearchParams();
+  body.append('payload', JSON.stringify(payload));
+  const res = await fetch(GOOGLE_SCRIPT_URL, {
+    method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}, body: body.toString()
+  });
+  return await res.json();
+}
+// Fire-and-forget POST (used for progress saves)
+function apiBeacon(payload){
+  const body = new URLSearchParams();
+  body.append('payload', JSON.stringify(payload));
+  try{
+    if(navigator.sendBeacon){
+      const blob = new Blob([body.toString()], {type:'application/x-www-form-urlencoded;charset=UTF-8'});
+      if(navigator.sendBeacon(GOOGLE_SCRIPT_URL, blob)) return;
+    }
+  }catch(e){}
+  try{ fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body.toString(),keepalive:true}); }catch(e){}
+}
+
+function nickLocalError(n){
+  if(!/^[A-Za-z0-9]*$/.test(n)) return NT().chars;
+  if(/(.)\1\1/i.test(n)) return NT().triple;
+  if(n.length !== 10) return NT().len(n.length);
+  return '';
+}
+function setNickStatus(cls, html){
+  const el = document.getElementById('nickStatus'); if(!el) return;
+  el.className = 'nick-status' + (cls ? ' ' + cls : '');
+  el.innerHTML = html;
+}
+function escHTML(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showTaken(sugg){
+  const b = sugg ? ` <button type="button" class="nick-sugg" onclick="useSuggestion('${escHTML(sugg)}')">${escHTML(NT().use(sugg))}</button>` : '';
+  setNickStatus('bad', escHTML(NT().taken) + b);
+}
+function useSuggestion(s){
+  const el = document.getElementById('i-nickname'); if(!el) return;
+  el.value = s; autosave(); onNickInput();
+}
+
+function currentPid(){ return getSaved()?.participantID || ''; }
+function isClaimed(){
+  const s = getSaved(); const c = s?.nickClaim;
+  const n = document.getElementById('i-nickname')?.value || '';
+  const d = document.getElementById('i-dob')?.value || '';
+  return !!(c && c.nickname === n && c.dob === d);
+}
+function setClaim(nickname, dob){
+  try{ const s = getSaved() || {}; s.nickClaim = { nickname, dob }; localStorage.setItem(PARTICIPANT_KEY, JSON.stringify(s)); }catch(e){}
+}
+
+let _nickTimer = null, _nickSeq = 0;
+function onNickInput(){
+  clearTimeout(_nickTimer);
+  const n = document.getElementById('i-nickname')?.value || '';
+  if(!n){ setNickStatus('', ''); return; }
+  const err = nickLocalError(n);
+  if(err){ setNickStatus(n.length < 10 && !/[^A-Za-z0-9]/.test(n) && !/(.)\1\1/i.test(n) ? 'wait' : 'bad', escHTML(err)); return; }
+  if(isClaimed()){ setNickStatus('ok', escHTML(NT().claimed)); return; }
+  setNickStatus('wait', escHTML(NT().checking));
+  _nickTimer = setTimeout(checkOrClaim, 600);
+}
+
+async function checkOrClaim(){
+  const n = document.getElementById('i-nickname')?.value || '';
+  const d = document.getElementById('i-dob')?.value || '';
+  if(nickLocalError(n)) return;
+  if(isClaimed()){ setNickStatus('ok', escHTML(NT().claimed)); return true; }
+  const seq = ++_nickSeq;
+  const pid = currentPid();
+  try{
+    if(!d){
+      const r = await apiPost({ form:'NICK_CHECK', nickname:n, participantID:pid });
+      if(seq !== _nickSeq) return;
+      if(r.status === 'free') setNickStatus('ok', escHTML(NT().needDob));
+      else showTaken(r.suggestion);
+      return false;
+    }
+    const r = await apiPost({ form:'NICK_CLAIM', nickname:n, dob:d, participantID:pid, deviceId:getDeviceId(), lang });
+    if(seq !== _nickSeq) return;
+    if(r.ok){ setClaim(n, d); setNickStatus('ok', escHTML(NT().claimed)); scheduleServerProgress(); return true; }
+    if(r.status === 'taken') showTaken(r.suggestion);
+    else if(r.status === 'locked') setNickStatus('bad', escHTML(NT().locked));
+    else setNickStatus('bad', escHTML(NT().net));
+    return false;
+  }catch(e){
+    if(seq === _nickSeq) setNickStatus('bad', escHTML(NT().net));
+    return false;
+  }
+}
+
+// Part 1 progress → server (only after the nickname is claimed), max once per 15 s
+let _progTimer = null;
+function serverProgressPayload(){
+  const s = getSaved(); if(!s || !s.participantID || !s.nickClaim) return null;
+  return { form:'PROGRESS', test:'part1', participantID:s.participantID, deviceId:getDeviceId(), progress:s };
+}
+function scheduleServerProgress(){
+  if(_progTimer) return;
+  _progTimer = setTimeout(()=>{ _progTimer = null; const p = serverProgressPayload(); if(p) apiBeacon(p); }, 15000);
+}
+function flushServerProgress(){
+  if(_progTimer){ clearTimeout(_progTimer); _progTimer = null; const p = serverProgressPayload(); if(p) apiBeacon(p); }
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') flushServerProgress(); });
+
+function applyNickTexts(){
+  const t = NT();
+  const set = (id, txt)=>{ const el = document.getElementById(id); if(el) el.textContent = txt; };
+  set('nickHint', t.hint); set('resumeToggle', t.rToggle); set('resumeHint', t.rHint);
+  set('l-rNick', t.rNick); set('l-rDob', t.rDob); set('resumeGo', t.rGo);
+  onNickInput();
+}
+function initNickUI(){
+  const nEl = document.getElementById('i-nickname'), dEl = document.getElementById('i-dob');
+  if(nEl && !nEl._nickBound){
+    nEl._nickBound = true;
+    nEl.addEventListener('input', onNickInput);
+    if(dEl) dEl.addEventListener('change', ()=>{ if(!nickLocalError(nEl.value)) { setNickStatus('wait', escHTML(NT().checking)); checkOrClaim(); } });
+  }
+  applyNickTexts();
+}
+
+// ── RESUME on this device ──
+async function doResume(){
+  const t = NT();
+  const st = document.getElementById('resumeStatus');
+  const n = (document.getElementById('r-nick')?.value || '').trim();
+  const d = document.getElementById('r-dob')?.value || '';
+  const show = (cls, txt)=>{ st.className = 'nick-status' + (cls ? ' ' + cls : ''); st.textContent = txt; };
+  if(nickLocalError(n) || !d){ show('bad', t.rFill); return; }
+  const btn = document.getElementById('resumeGo'); btn.disabled = true;
+  show('wait', t.rWait);
+  try{
+    const r = await apiPost({ form:'RESUME', nickname:n, dob:d });
+    if(!r.ok){ show('bad', r.status === 'too_many' ? t.rTooMany : t.rNotFound); btn.disabled = false; return; }
+    applyResume(r, d);
+  }catch(e){ show('bad', t.net); btn.disabled = false; }
+}
+
+function applyResume(r, dob){
+  const pid = r.participantID, L = (r.lang && T[r.lang]) ? r.lang : lang;
+  const put = (k, v)=>{ try{ v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+  // Results of whoever used this browser before are not this person's
+  ['fet_stq77_result','fet_sep_result','stq77_progress','sep_stq_progress'].forEach(k=>put(k, null));
+
+  if(!r.part1Done){
+    const p = (r.part1 && typeof r.part1 === 'object') ? r.part1 : { lang:L, data:{} };
+    p.participantID = pid; p.lang = p.lang || L;
+    p.data = p.data || {}; p.data.id = pid; p.data.nickname = r.nickname; p.data.dob = dob;
+    p.nickClaim = { nickname:r.nickname, dob };
+    put(PARTICIPANT_KEY, p);
+    put('fet_active_session', null);
+    window.location.href = 'participant-info.html?lang=' + encodeURIComponent(p.lang);
+    return;
+  }
+  put(PARTICIPANT_KEY, null);
+  put('fet_active_session', { participantID:pid, lang:L });
+  if(r.stqDone && r.stqResult) put('fet_stq77_result', Object.assign({ participantID:pid, lang:L }, r.stqResult));
+  else if(r.stq) put('stq77_progress', r.stq);
+  if(r.sepDone && r.sepResult) put('fet_sep_result', Object.assign({ participantID:pid, lang:L }, r.sepResult));
+  else if(r.sep) put('sep_stq_progress', r.sep);
+
+  const q = 'lang=' + encodeURIComponent(L);
+  if(!r.stqDone)      window.location.href = 'stq77-form.html?' + q;
+  else if(!r.sepDone) window.location.href = 'sep-stq-form.html?' + q;
+  else                window.location.href = 'results.html?' + q;
+}
 
 function startForm(l){
   lang = l;
@@ -1339,6 +1605,7 @@ function startForm(l){
   buildConsent();
   attachAutosave();
   updateProgress();
+  initNickUI();
   const saved = getSaved();
   if(saved && saved.data){
     fillFromSaved(saved);
@@ -1361,6 +1628,7 @@ function useSaved(){
   fillFromSaved(saved);
   attachAutosave();
   updateProgress();
+  initNickUI();
 }
 
 function fillFromSaved(saved){
@@ -1391,6 +1659,7 @@ function fillFromSaved(saved){
   (saved.concerns||[]).forEach(i=>checkedConcerns.add(i));
   (saved.consent||[]).forEach(i=>checkedConsent.add(i));
   buildConcerns(); buildConsent();
+  setTimeout(onNickInput, 0);
 }
 
 // ─── AUTOSAVE ───
@@ -1414,6 +1683,7 @@ function autosave(){
     savedAt: Date.now()
   }));
   updateProgress();
+  if(isClaimed()) scheduleServerProgress();
 }
 
 function attachAutosave(){
@@ -1487,7 +1757,7 @@ function buildConsent(){
 // ─── LABEL MAP (all field labels, all 3 languages) ───
 const LABELS = {
   en: {
-    'l-id':'Participant ID','l-fname':'First Name(s)','l-lname':'Last Name',
+    'l-id':'Participant ID','l-nickname':'Nickname (10 characters)',
     'l-gender':'Gender','l-hand':'Dominant Hand','l-dob':'Date of Birth','l-age':'Age',
     'l-pob':'Place of Birth','l-nat':'Nationality',
     'l-langs':'Languages Spoken',
@@ -1531,7 +1801,7 @@ const LABELS = {
     'l-n1':'My Number 1 problem is:',
   },
   fa: {
-    'l-id':'شناسه شرکت‌کننده','l-fname':'نام(های) کوچک','l-lname':'نام خانوادگی',
+    'l-id':'شناسه شرکت‌کننده','l-nickname':'نام مستعار (۱۰ کاراکتر)',
     'l-gender':'جنسیت','l-hand':'دست غالب','l-dob':'تاریخ تولد','l-age':'سن',
     'l-pob':'محل تولد','l-nat':'ملیت',
     'l-langs':'زبان‌های گفتاری',
@@ -1576,7 +1846,7 @@ const LABELS = {
     'alcohol-n-lbl':'خیر','alcohol-y-lbl':'بله','l-alcoholAmount':'نوشیدنی در هفته','drugs-n-lbl':'خیر','drugs-y-lbl':'بله','l-drugName':'چه مواد','l-drugAmount':'چه مقدار','l-drugWhen':'چه زمانی','consciousness-n-lbl':'خیر','consciousness-y-lbl':'بله','l-consciousnessDetails':'چه زمانی و چه اتفاقی افتاد','psychEp-n-lbl':'خیر','psychEp-y-lbl':'بله','l-psychEpDetails':'چرا و چه زمانی',
   },
   ar: {
-    'l-id':'رمز المشارك','l-fname':'الاسم الأول','l-lname':'اسم العائلة',
+    'l-id':'رمز المشارك','l-nickname':'الاسم المستعار (١٠ أحرف)',
     'l-gender':'الجنس','l-hand':'اليد المسيطرة','l-dob':'تاريخ الميلاد','l-age':'العمر',
     'l-pob':'مكان الولادة','l-nat':'الجنسية',
     'l-langs':'اللغات المتحدثة',
@@ -1622,7 +1892,7 @@ const LABELS = {
   }
 ,
   ru: {
-    'l-id':'ID участника','l-fname':'Имя(имена)','l-lname':'Фамилия',
+    'l-id':'ID участника','l-nickname':'Псевдоним (10 символов)',
     'l-gender':'Пол','l-hand':'Ведущая рука','l-dob':'Дата рождения','l-age':'Возраст',
     'l-pob':'Место рождения','l-nat':'Национальность',
     'l-langs':'Языки общения',
@@ -1889,6 +2159,7 @@ function submitPart1ToSheets(){
     radioState: saved.radioState || {},
     data: saved.data || {},
     concerns: saved.concerns || [],
+    deviceId: getDeviceId(),
     submittedAt: new Date().toISOString()
   };
   const body = new URLSearchParams();
@@ -1911,14 +2182,30 @@ function submitPart1ToSheets(){
 }
 
 // ─── SAVE & PROCEED ───
-function saveAndProceed(){
+let _proceeding = false;
+async function saveAndProceed(){
+  if(_proceeding) return;
   autosave();
+  // Nickname + date of birth must be saved on the server before Part 1 can be submitted
+  if(!isClaimed()){
+    _proceeding = true;
+    const ok = !nickLocalError(document.getElementById('i-nickname')?.value || '') && await checkOrClaim();
+    _proceeding = false;
+    if(!ok){
+      setNickStatus('bad', escHTML(NT().mustNick));
+      const el = document.getElementById('i-nickname');
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.focus(); }
+      return;
+    }
+  }
+  if(_progTimer){ clearTimeout(_progTimer); _progTimer = null; }   // final submit replaces the progress save
   submitPart1ToSheets();
 
   // ── Save minimal session and clear form data ──
   // Clearing fet_participant ensures the NEXT person gets a fresh form with a new ID
   const saved = getSaved();
   const pid  = saved?.participantID || '';
+  const nick = saved?.data?.nickname || '';
   try {
     // A different person than the last session → drop the previous person's half-finished answers too
     const _old = JSON.parse(localStorage.getItem('fet_active_session')||'null');
@@ -1944,7 +2231,7 @@ function saveAndProceed(){
   document.getElementById('pdBtnTxt').textContent = btns[lang]  || btns.en;
   document.getElementById('pdNote').textContent  = notes[lang]  || notes.en;
   document.getElementById('pdBadge').textContent = badges[lang] || badges.en;
-  document.getElementById('pdId').textContent    = pid ? '🆔  ' + pid : '';
+  document.getElementById('pdId').textContent    = pid ? '🆔  ' + pid + (nick ? '  ·  ' + nick : '') : '';
 
   const dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr';
   document.getElementById('partDone').setAttribute('dir', dir);
@@ -2214,7 +2501,7 @@ function updateCycleVisibility(){
   const saved = getSaved();
 
   // If already filled AND we have a return URL → skip straight to the assessment
-  if(!DEV_MODE && saved && saved.data && saved.data.fname && RETURN_URL){
+  if(!DEV_MODE && saved && saved.data && saved.data.nickname && RETURN_URL){
     window.location.replace(RETURN_URL);
     return;
   }
@@ -2226,13 +2513,13 @@ function updateCycleVisibility(){
   }
 
   // Otherwise show saved-session option in modal (if any)
-  if(saved && saved.data && saved.data.fname){
+  if(saved && saved.data && saved.data.nickname){
     const sb = document.getElementById('savedOptionBlock');
     const savedLang = saved.lang==='fa'?'فارسی':saved.lang==='ar'?'العربية':'English';
     sb.innerHTML = `
       <div class="saved-option">
         <div class="saved-meta">Saved · ${savedLang}</div>
-        <div class="saved-name">${saved.data.fname||''} ${saved.data.lname||''} &nbsp;·&nbsp; ID: ${saved.data.id||'—'}</div>
+        <div class="saved-name">${escHTML(saved.data.nickname||'')} &nbsp;·&nbsp; ID: ${escHTML(saved.data.id||'—')}</div>
         <button class="lang-btn" style="font-weight:700;border-color:var(--accent);background:rgba(42,102,68,.07)" onclick="useSaved()">Use saved info →</button>
       </div>
       <div class="saved-divider">— or start fresh —</div>`;
