@@ -390,7 +390,7 @@ nav{
     <div class="foot-stats">
       <span class="foot-stat"><span class="foot-num">12</span> temperament traits</span>
       <span class="foot-stat"><span class="foot-num">77</span> validated items</span>
-      <span class="foot-stat"><span class="foot-num">22</span> languages</span>
+      <span class="foot-stat"><span class="foot-num">4</span> languages</span>
     </div>
     <div class="foot-links">
       <a href="background.html" class="foot-ref">Learn More ↗</a>
@@ -400,6 +400,7 @@ nav{
 
 </div>
 
+<script src="fet-common.js"></script>
 <script>
 
 /* PARTICLES */
@@ -437,25 +438,9 @@ nav{
 })();
 
 /* THEME */
-const SUN=`<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
-const MOON=`<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
-const html=document.documentElement,btn=document.getElementById('themeToggle'),icon=document.getElementById('toggleIcon');
-const saved=localStorage.getItem('fet-theme');
-if(saved)apply(saved);
-btn.addEventListener('click',()=>apply(html.getAttribute('data-theme')==='dark'?'light':'dark'));
-function fetJourney(){
-  const J=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
-  const sess=J('fet_active_session'), part=J('fet_participant'), stq=J('fet_stq77_result'), sep=J('fet_sep_result');
-  const sp=J('stq77_progress'), ep=J('sep_stq_progress');
-  const stqDone = !!(stq && (!sess || stq.participantID===sess.participantID));
-  const sepDone = !!(stqDone && sep && sep.participantID===stq.participantID);
-  const pid = sess?.participantID || stq?.participantID || part?.participantID || '';
-  if(sepDone) return {step:'done', pid};
-  if(stqDone) return {step:'sep', pid, n: ep ? Object.keys(ep.answers||{}).length : 0, total:144};
-  if(sess)    return {step:'stq', pid, n: sp && Array.isArray(sp.answers) ? sp.answers.filter(v=>v!==null).length : 0, total:77};
-  if(part && part.data) return {step:'info', pid};
-  return {step:'none', pid:''};
-}
+fetInitTheme();
+
+/* WHERE THE VISITOR IS IN THE THREE PARTS (fetJourney is in fet-common.js) */
 (function(){
   let j; try{ j=fetJourney(); }catch(e){ return; }
   if(j.step==='done') document.getElementById('navResults').classList.add('has');
@@ -478,10 +463,9 @@ function fetJourney(){
   }[j.step];
   if(!M) return;
   const pct = j.total ? Math.round(j.n/j.total*100) : 0;
-  box.innerHTML = '<div class="rs-txt"><span class="rs-kick">Welcome back'+(j.pid?' · '+j.pid:'')+'</span><span class="rs-main">'+M.main+'</span><span class="rs-sub">'+M.sub+'</span>'+(j.total?'<div class="rs-bar"><i style="width:'+pct+'%"></i></div>':'')+'</div><a class="rs-btn" href="'+M.href+'">'+M.btn+' →</a>';
+  box.innerHTML = '<div class="rs-txt"><span class="rs-kick">Welcome back'+(/^FET-\d{8}-[A-Z0-9]{4}$/.test(j.pid)?' · '+j.pid:'')+'</span><span class="rs-main">'+M.main+'</span><span class="rs-sub">'+M.sub+'</span>'+(j.total?'<div class="rs-bar"><i style="width:'+pct+'%"></i></div>':'')+'</div><a class="rs-btn" href="'+M.href+'">'+M.btn+' →</a>';
   box.classList.add('show'); box.parentElement.classList.add('has-resume');
 })();
-function apply(t){html.setAttribute('data-theme',t);localStorage.setItem('fet-theme',t);icon.innerHTML=t==='dark'?MOON:SUN;}
 </script>
 </body>
 </html>

@@ -427,98 +427,6 @@ html,body{overflow-x:hidden;max-width:100%}
   </div>
 </div>
 
-<!-- DEMOGRAPHICS FORM -->
-<div class="form-container" id="demoContainer">
-  <div class="section-header">
-    <div class="section-badge" id="demoBadge">Participant Information</div>
-    <h2 class="section-title" id="demoTitle">Before we begin, <em>tell us about yourself</em></h2>
-  </div>
-  <div class="demo-form">
-
-    <div class="demo-section-title" id="demo-sec1">Personal Information</div>
-    <div class="demo-grid">
-      <div class="demo-field"><label class="demo-label" id="lbl-fname">First Name</label><input class="demo-input" id="inp-fname" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-lname">Last Name</label><input class="demo-input" id="inp-lname" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-age">Age</label><input class="demo-input" id="inp-age" type="number" min="16" max="99"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-dob">Date of Birth</label><input class="demo-input" id="inp-dob" type="date"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-gender">Gender</label><div class="demo-radio-group"><div class="demo-radio" id="gender-m" onclick="selectRadio('gender','m')">M</div><div class="demo-radio" id="gender-f" onclick="selectRadio('gender','f')">F</div></div></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-hand">Dominant Hand</label><div class="demo-radio-group"><div class="demo-radio" id="hand-r" onclick="selectRadio('hand','r')">Right</div><div class="demo-radio" id="hand-l" onclick="selectRadio('hand','l')">Left</div></div></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-pob">Place of Birth</label><input class="demo-input" id="inp-pob" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-nationality">Nationality</label><input class="demo-input" id="inp-nationality" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-address">Address</label><input class="demo-input" id="inp-address" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-postalCode">Postal Code</label><input class="demo-input" id="inp-postalCode" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-langs">Languages Spoken</label><input class="demo-input" id="inp-langs" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-telDay">Tel. (daytime)</label><input class="demo-input" id="inp-telDay" type="tel"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-telEve">Tel. (evening)</label><input class="demo-input" id="inp-telEve" type="tel"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-immigrated">Immigrated? (when / from where / at what age)</label><input class="demo-input" id="inp-immigrated" type="text"></div>
-    </div>
-
-    <div class="demo-section-title" id="demo-sec2">Family Background</div>
-    <div class="demo-grid">
-      <div class="demo-field"><label class="demo-label" id="lbl-parentsAge">Parents' ages at your birth (Father / Mother)</label><input class="demo-input" id="inp-parentsAge" type="text" placeholder="e.g. 30 / 27"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-birthOrder">Birth order (# out of how many children)</label><input class="demo-input" id="inp-birthOrder" type="text" placeholder="e.g. 2 of 4"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-siblingDiff">Age difference between you and your siblings</label><input class="demo-input" id="inp-siblingDiff" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-parentProf">Parents' professions (Father / Mother / Siblings)</label><input class="demo-input" id="inp-parentProf" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-relParents">Childhood relationship — between parents</label><input class="demo-input" id="inp-relParents" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-relParentsYou">Childhood relationship — parents and you</label><input class="demo-input" id="inp-relParentsYou" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-relParentsSib">Childhood relationship — parents and siblings</label><input class="demo-input" id="inp-relParentsSib" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-relSibYou">Childhood relationship — siblings and you</label><input class="demo-input" id="inp-relSibYou" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-marital">Marital status</label><select class="demo-select" id="inp-marital"><option value="">Select...</option><option value="single">Single</option><option value="married">Married</option><option value="common_law">Common Law</option><option value="separated">Separated</option><option value="divorced">Divorced</option><option value="widowed">Widowed</option></select></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-maritalHow">If married/common law — duration & partner's age/occupation</label><input class="demo-input" id="inp-maritalHow" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-children">Children (ages and gender)</label><input class="demo-input" id="inp-children" type="text" placeholder="e.g. boy 5, girl 8"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-pets">Pets?</label><input class="demo-input" id="inp-pets" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-living">Living arrangements</label><select class="demo-select" id="inp-living"><option value="">Select...</option><option value="with_parents">Live with parents</option><option value="rent">Rent</option><option value="own_apt">Own an apartment</option><option value="own_house">Own a house</option></select></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-edu">Education completed (when, program)</label><input class="demo-input" id="inp-edu" type="text" placeholder="e.g. Pharm.D. 2025"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-hobbyPre">Hobby before age 16</label><input class="demo-input" id="inp-hobbyPre" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-hobbyNow">Hobby now</label><input class="demo-input" id="inp-hobbyNow" type="text"></div>
-    </div>
-
-    <div class="demo-section-title" id="demo-sec3">Health Information</div>
-    <div class="demo-grid">
-      <div class="demo-field"><label class="demo-label" id="lbl-weight">Weight</label><input class="demo-input" id="inp-weight" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-height">Height</label><input class="demo-input" id="inp-height" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-bloodType">Blood type</label><input class="demo-input" id="inp-bloodType" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-exercise">Hours/week on exercise</label><input class="demo-input" id="inp-exercise" type="number" min="0" max="40"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-traumas">Traumas/accidents in the past (what year)</label><input class="demo-input" id="inp-traumas" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-surgeries">Past surgeries</label><input class="demo-input" id="inp-surgeries" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-healthHist">Health history (conditions & when started)</label><textarea class="demo-input" id="inp-healthHist" rows="3" style="resize:vertical"></textarea></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-alcohol">Alcohol use (how long & how much)</label><input class="demo-input" id="inp-alcohol" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-smoking">Smoking</label><input class="demo-input" id="inp-smoking" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-drugs">Other drugs (what, when, how much)</label><input class="demo-input" id="inp-drugs" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-medication">Medication and dosage (present time)</label><input class="demo-input" id="inp-medication" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-diet">Diet restrictions</label><input class="demo-input" id="inp-diet" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-meals">Meal times — circle largest (breakfast / lunch / dinner)</label><input class="demo-input" id="inp-meals" type="text" placeholder="e.g. 8am / 1pm / 7pm — largest: dinner"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-sleepPat">Sleep pattern (preferred & actual wake/bed times; time to fall asleep; hours)</label><input class="demo-input" id="inp-sleepPat" type="text" placeholder="e.g. wake 7am/8am; bed 11pm/12am; 15min; 7h/6h"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-consciousness">Lost consciousness? If yes, when and what happened</label><input class="demo-input" id="inp-consciousness" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-psychEpisodes">Episodes requiring psychologist/psychiatrist help (why and when)</label><input class="demo-input" id="inp-psychEpisodes" type="text"></div>
-    </div>
-
-    <div class="demo-section-title" id="demo-sec4">Family Medical History</div>
-    <div class="demo-grid">
-      <div class="demo-field"><label class="demo-label" id="lbl-famFather">Father</label><input class="demo-input" id="inp-famFather" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-famMother">Mother</label><input class="demo-input" id="inp-famMother" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-famGrand">Grandparents</label><input class="demo-input" id="inp-famGrand" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-famSib">Brother/Sister</label><input class="demo-input" id="inp-famSib" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-famChild">Children</label><input class="demo-input" id="inp-famChild" type="text"></div>
-    </div>
-
-    <div class="demo-section-title" id="demo-sec5">Work History</div>
-    <div class="demo-grid">
-      <div class="demo-field"><label class="demo-label" id="lbl-workPos">Current work position</label><input class="demo-input" id="inp-workPos" type="text"></div>
-      <div class="demo-field"><label class="demo-label" id="lbl-workStart">Started this work (when)</label><input class="demo-input" id="inp-workStart" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-workTasks">Tasks and responsibilities</label><input class="demo-input" id="inp-workTasks" type="text"></div>
-      <div class="demo-field full"><label class="demo-label" id="lbl-workPrev">Previous jobs (what and when)</label><input class="demo-input" id="inp-workPrev" type="text"></div>
-    </div>
-
-    <div class="demo-section-title" id="demo-sec6">Psychological Concerns</div>
-    <div class="concerns-grid" id="concernsGrid"></div>
-
-    <button class="nav-btn primary" style="width:100%;margin-top:2rem" onclick="startQuestions()">
-      Begin Assessment →
-    </button>
-  </div>
-</div>
-
 <!-- QUESTION CONTAINER -->
 <div class="form-container" id="qContainer">
   <div class="question-card">
@@ -546,66 +454,17 @@ html,body{overflow-x:hidden;max-width:100%}
   <a class="ty-btn" id="resultsBtn" href="results.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:.5rem">View My Results →</a>
 </div>
 
+<script src="fet-common.js"></script>
 <script>
+// Settings (GOOGLE_SCRIPT_URL, DEV_MODE) and shared helpers (device ID, server calls, theme) are in fet-common.js
 // ===== TRANSLATIONS =====
 const T = {
   en: {
     dir: 'ltr',
-    demoBadge: 'Participant Information',
-    demoTitle: 'Before we begin, tell us about yourself',
-    genderM: 'M', genderF: 'F', handR: 'Right', handL: 'Left',
-    beginBtn: 'Begin Assessment →',
-    labels: {
-      sec1:'Personal Information', sec2:'Family Background', sec3:'Health Information', sec4:'Family Medical History', sec5:'Work History', sec6:'Psychological Concerns',
-      fname:'First Name(s)', lname:'Last Name', hand:'Dominant Hand', gender:'Gender',
-      address:'Address', postalCode:'Postal Code', telDay:'Tel. (daytime)', telEve:'Tel. (evening)',
-      langs:'Languages spoken', dob:'Date of Birth', age:'Age', pob:'Place of Birth', nationality:'Nationality',
-      immigrated:'Immigrated? (when / from where / at what age)',
-      parentsAge:'Parents\' ages when you were born (Father / Mother)',
-      birthOrder:'Birth order: # out of how many children in family',
-      siblingDiff:'Age difference between you and your siblings',
-      parentProf:'Parents\' professions (Father / Mother / Siblings)',
-      relParents:'Childhood relationship — between parents',
-      relParentsYou:'Childhood relationship — parents and you',
-      relParentsSib:'Childhood relationship — parents and siblings',
-      relSibYou:'Childhood relationship — siblings and you',
-      marital:'Marital status', maritalHow:'If married/common law — for how long & partner\'s age/occupation',
-      children:'Children (ages and gender)', pets:'Pets?',
-      living:'Living arrangements',
-      edu:'Education completed (when, program)',
-      hobbyPre:'Hobby before age 16', hobbyNow:'Hobby now',
-      weight:'Weight', height:'Height', bloodType:'Blood type',
-      traumas:'Traumas and/or accidents in the past (what year)',
-      surgeries:'Past surgeries',
-      healthHist:'Health history (conditions & when started): sinus infections, asthma, diabetes, epilepsy, migraine, hearing/vision, heart, blood pressure, psychiatric, thyroid, sleep problems, etc.',
-      alcohol:'Use of alcohol (how long & how much)', smoking:'Smoking',
-      drugs:'Other drugs (what, when, how much)',
-      medication:'Medication and dosage at present time',
-      diet:'Diet restrictions (Vegetarian? Religious? Financial?)',
-      meals:'Meal times — circle largest meal (breakfast / lunch / dinner)',
-      exercise:'Hours/week on hiking and physical exercise',
-      sleepPat:'Sleep pattern — waking preferred/actual; going to bed preferred/actual; time to fall asleep; hours preferred/actual',
-      consciousness:'Did you ever lose consciousness? If yes, when and what happened',
-      psychEpisodes:'Episodes requiring help of a psychologist or psychiatrist (why and when)',
-      famFather:'Family medical history — Father',
-      famMother:'Family medical history — Mother',
-      famGrand:'Family medical history — Grandparents',
-      famSib:'Family medical history — Brother/Sister',
-      famChild:'Family medical history — Children',
-      workPos:'Work position', workStart:'Started this work (when)',
-      workTasks:'Tasks and responsibilities',
-      workPrev:'Previous jobs (what and when)',
-      concerns:'Psychological concerns (mark all that apply)',
-      maritalOptions:['Select...','Single','Married','Common Law','Separated','Divorced','Widowed'],
-      livingOptions:['Select...','Live with parent(s)','Rent','Own an apartment','Own a house'],
-      concernsList:['Anger','Mood alterations','Stress','Depression / low interest','Self-esteem issues','General anxiety','Nightmares','Fear of driving/as passenger','Other specific fears','Concentration problems','Memory problems','Academic problems','Decision making problems','Self-organization problems','Obsessive thoughts','Suicidal thoughts','Other disturbing thoughts','Confusion','Marital tension','Problems at work','Problems at school','Fear of public/social settings','Difficulties communicating','Social withdrawal','Irritability','Conflict with parents','Conflict with children','Concern about children','Grief','Pain','Sleep problems','Dizziness','Headaches','Fatigue','Sexual difficulties','Eating disorder','Substance abuse','Mobility problems','Physical or sexual abuse'],
-    },
     ratingLeft: 'Completely Disagree', ratingRight: 'Completely Agree',
     btnBack: '← Back', btnNext: 'Next →',
     skipNote: '',
-    tyTitle: 'Thank You',
     tyBody: 'Your responses have been recorded and will contribute to ongoing research at McMaster University. Thank you for your time and participation.',
-    downloadBtn: 'Download My Responses (CSV)',
     sections: {
       moving: 'When choosing a place to move to, how much will these affect your choice?\n(1 = not a problem, 10 = definitely avoid)',
       space: 'When space permits, do you have (or prefer to have) the following in your personal space?',
@@ -621,61 +480,10 @@ const T = {
   },
   ar: {
     dir: 'rtl',
-    demoBadge: 'معلومات المشارك',
-    demoTitle: 'قبل البدء، أخبرنا عن نفسك',
-    genderM: 'ذكر', genderF: 'أنثى', handR: 'يمنى', handL: 'يسرى',
-    beginBtn: 'ابدأ التقييم →',
-    labels: {
-      sec1:'المعلومات الشخصية', sec2:'الخلفية العائلية', sec3:'المعلومات الصحية', sec4:'التاريخ الطبي للعائلة', sec5:'السيرة المهنية', sec6:'المخاوف النفسية',
-      fname:'الاسم الأول', lname:'اسم العائلة', hand:'اليد المسيطرة', gender:'الجنس',
-      address:'العنوان', postalCode:'الرمز البريدي', telDay:'رقم الهاتف (نهاراً)', telEve:'رقم الهاتف (مساءً)',
-      langs:'اللغات التي تتحدثها', dob:'تاريخ الميلاد', age:'العمر', pob:'مكان الولادة', nationality:'الجنسية',
-      immigrated:'هل هاجرت؟ (متى / من أين / في أي عمر)',
-      parentsAge:'عمر والديك عند ولادتك (الأب / الأم)',
-      birthOrder:'ترتيبك في الأسرة: رقم _____ من _____ أطفال',
-      siblingDiff:'فارق السن بينك وبين إخوتك وأخواتك',
-      parentProf:'مهنة الوالدين (الأب / الأم / الإخوة)',
-      relParents:'العلاقة في الطفولة — بين الوالدين',
-      relParentsYou:'العلاقة في الطفولة — الوالدان وأنت',
-      relParentsSib:'العلاقة في الطفولة — الوالدان والإخوة',
-      relSibYou:'العلاقة في الطفولة — الإخوة وأنت',
-      marital:'الحالة الاجتماعية', maritalHow:'إذا متزوج/ة أو مقترن/ة — منذ متى وعمر الشريك/ة ومهنته/ها',
-      children:'الأطفال (الأعمار والجنس)', pets:'الحيوانات الأليفة؟',
-      living:'ترتيبات السكن',
-      edu:'التعليم المكتمل (متى، البرنامج)',
-      hobbyPre:'الهواية قبل سن 16', hobbyNow:'الهواية حالياً',
-      weight:'الوزن', height:'الطول', bloodType:'فصيلة الدم',
-      traumas:'الصدمات و/أو الحوادث في الماضي (السنة)',
-      surgeries:'العمليات الجراحية السابقة',
-      healthHist:'التاريخ الصحي (الأمراض ومتى بدأت): التهابات الجيوب الأنفية، الربو، السكري، الصرع، الصداع النصفي، السمع/البصر، القلب، ضغط الدم، المشاكل النفسية، الغدة الدرقية، اضطرابات النوم، إلخ.',
-      alcohol:'استخدام الكحول (منذ متى وكم)', smoking:'التدخين',
-      drugs:'مواد أخرى (ما هي، متى، كم)',
-      medication:'الأدوية والجرعات في الوقت الحالي',
-      diet:'القيود الغذائية (نباتي؟ ديني؟ مادي؟)',
-      meals:'أوقات الوجبات — حدد أكبر وجبة (الإفطار / الغداء / العشاء)',
-      exercise:'ساعات المشي والتمرين البدني أسبوعياً',
-      sleepPat:'نمط النوم — وقت الاستيقاظ المفضل/الفعلي؛ وقت النوم المفضل/الفعلي؛ الوقت للنوم؛ ساعات النوم المفضلة/الفعلية',
-      consciousness:'هل فقدت الوعي؟ إذا نعم، متى وماذا حدث',
-      psychEpisodes:'حالات تطلبت مساعدة طبيب نفسي أو أخصائي (لماذا ومتى)',
-      famFather:'التاريخ الطبي للعائلة — الأب',
-      famMother:'التاريخ الطبي للعائلة — الأم',
-      famGrand:'التاريخ الطبي للعائلة — الأجداد',
-      famSib:'التاريخ الطبي للعائلة — الأخ/الأخت',
-      famChild:'التاريخ الطبي للعائلة — الأطفال',
-      workPos:'المنصب الوظيفي الحالي', workStart:'بداية هذا العمل (متى)',
-      workTasks:'المهام والمسؤوليات',
-      workPrev:'الوظائف السابقة (ما هي ومتى)',
-      concerns:'المخاوف النفسية المستمرة (ضع علامة على ما ينطبق)',
-      maritalOptions:['اختر...','أعزب/عزباء','متزوج/ة','مقترن/ة','منفصل/ة','مطلق/ة','أرمل/ة'],
-      livingOptions:['اختر...','مع الوالدين','إيجار','امتلاك شقة','امتلاك منزل'],
-      concernsList:['الغضب','تغيرات المزاج','التوتر','الاكتئاب / فقدان الاهتمام','مشاكل احترام الذات','القلق العام','الكوابيس','الخوف من القيادة','مخاوف محددة أخرى','مشاكل التركيز','مشاكل الذاكرة','مشاكل أكاديمية','مشاكل اتخاذ القرار','مشاكل التنظيم الذاتي','الأفكار الوسواسية','الأفكار الانتحارية','أفكار مزعجة أخرى','الارتباك','توتر زوجي','مشاكل في العمل','مشاكل في المدرسة','الخوف من الأماكن العامة','صعوبات في التواصل','الانعزال الاجتماعي','التهيج','صراع مع الوالدين','صراع مع الأطفال','القلق بشأن الأطفال','الحزن','الألم','مشاكل النوم','الدوار','الصداع','التعب','صعوبات جنسية','اضطرابات الأكل','تعاطي المواد المخدرة','مشاكل الحركة','الاعتداء الجسدي أو الجنسي'],
-    },
     ratingLeft: 'لا أوافق تمامًا', ratingRight: 'أوافق تمامًا',
     btnBack: '→ رجوع', btnNext: 'التالي ←',
     skipNote: '',
-    tyTitle: 'شكراً لك',
     tyBody: 'تم تسجيل إجاباتك وستساهم في البحث الجاري في جامعة ماكماستر. شكراً لوقتك ومشاركتك.',
-    downloadBtn: 'تحميل إجاباتي (CSV)',
     sections: {
       moving: 'عند اختيار مكان للانتقال إليه، إلى أي مدى ستؤثر العوامل التالية في قرارك؟\n(1 = ليس مشكلة، 10 = سأمتنع بالتأكيد)',
       space: 'عندما تسمح المساحة، هل لديك (أو تفضل أن يكون لديك) ما يلي في مساحتك الشخصية؟',
@@ -691,61 +499,10 @@ const T = {
   },
   fa: {
     dir: 'rtl',
-    demoBadge: 'اطلاعات شرکت‌کننده',
-    demoTitle: 'قبل از شروع، درباره خودتان بگویید',
-    genderM: 'مرد', genderF: 'زن', handR: 'راست', handL: 'چپ',
-    beginBtn: 'شروع ارزیابی →',
-    labels: {
-      sec1:'اطلاعات شخصی', sec2:'پیشینه خانوادگی', sec3:'اطلاعات سلامت', sec4:'سابقه پزشکی خانوادگی', sec5:'سابقه کاری', sec6:'نگرانی‌های روان‌شناختی',
-      fname:'نام', lname:'نام خانوادگی', hand:'دست غالب', gender:'جنسیت',
-      address:'آدرس', postalCode:'کد پستی', telDay:'تلفن (روز)', telEve:'تلفن (شب)',
-      langs:'زبان‌هایی که صحبت می‌کنید', dob:'تاریخ تولد', age:'سن', pob:'محل تولد', nationality:'ملیت',
-      immigrated:'آیا مهاجرت کرده‌اید؟ (چه زمانی / از کجا / در چه سنی)',
-      parentsAge:'سن والدین هنگام تولد شما (پدر / مادر)',
-      birthOrder:'ترتیب تولد: فرزند شماره ___ از ___ فرزند',
-      siblingDiff:'اختلاف سنی بین شما و برادر/خواهرانتان',
-      parentProf:'شغل والدین (پدر / مادر / خواهر و برادر)',
-      relParents:'رابطه در کودکی — بین والدین',
-      relParentsYou:'رابطه در کودکی — والدین و شما',
-      relParentsSib:'رابطه در کودکی — والدین و خواهر/برادران',
-      relSibYou:'رابطه در کودکی — خواهر/برادران و شما',
-      marital:'وضعیت تأهل', maritalHow:'اگر متأهل/همزیستی — چه مدت و سن و شغل شریک',
-      children:'فرزندان (سن و جنسیت)', pets:'حیوان خانگی؟',
-      living:'وضعیت سکونت',
-      edu:'تحصیلات تکمیل‌شده (چه زمانی، چه رشته‌ای)',
-      hobbyPre:'سرگرمی قبل از ۱۶ سالگی', hobbyNow:'سرگرمی فعلی',
-      weight:'وزن', height:'قد', bloodType:'گروه خونی',
-      traumas:'تروما یا حوادث در گذشته (چه سالی)',
-      surgeries:'عمل‌های جراحی قبلی',
-      healthHist:'سابقه بیماری (و از چه زمانی شروع شد): عفونت‌های سینوس، آسم، دیابت، صرع، میگرن، مشکلات شنوایی/بینایی، قلب، فشار خون، مشکلات روان‌پزشکی، تیروئید، اختلالات خواب و غیره',
-      alcohol:'مصرف الکل (از چه زمانی و چقدر)', smoking:'سیگار',
-      drugs:'مواد دیگر (چه چیزی، چه زمانی، چقدر)',
-      medication:'داروهای فعلی و دوز آن‌ها',
-      diet:'محدودیت‌های غذایی (گیاه‌خوار؟ مذهبی؟ مالی؟)',
-      meals:'زمان وعده‌های غذایی — بزرگ‌ترین وعده را مشخص کنید (صبحانه / ناهار / شام)',
-      exercise:'ساعات کوه‌پیمایی و ورزش در هفته',
-      sleepPat:'الگوی خواب — ساعت بیداری ترجیحی/واقعی؛ ساعت خواب ترجیحی/واقعی؛ زمان به خواب رفتن؛ ساعات خواب ترجیحی/واقعی',
-      consciousness:'آیا تا به حال بیهوش شده‌اید؟ اگر بله، چه زمانی و چه اتفاقی افتاد',
-      psychEpisodes:'موارد نیاز به کمک روان‌پزشک یا روان‌شناس (چرا و چه زمانی)',
-      famFather:'سابقه پزشکی خانوادگی — پدر',
-      famMother:'سابقه پزشکی خانوادگی — مادر',
-      famGrand:'سابقه پزشکی خانوادگی — پدربزرگ/مادربزرگ',
-      famSib:'سابقه پزشکی خانوادگی — برادر/خواهر',
-      famChild:'سابقه پزشکی خانوادگی — فرزندان',
-      workPos:'سمت شغلی فعلی', workStart:'شروع این کار (چه زمانی)',
-      workTasks:'وظایف و مسئولیت‌ها',
-      workPrev:'مشاغل قبلی (چه کاری و چه زمانی)',
-      concerns:'نگرانی‌های روان‌شناختی مستمر (همه موارد مرتبط را علامت بزنید)',
-      maritalOptions:['انتخاب کنید...','مجرد','متأهل','همزیستی','جدا شده','مطلقه','بیوه'],
-      livingOptions:['انتخاب کنید...','با والدین','اجاره','مالک آپارتمان','مالک خانه'],
-      concernsList:['خشم','تغییرات خلق','استرس','افسردگی / کم‌علاقگی','مشکلات عزت نفس','اضطراب عمومی','کابوس','ترس از رانندگی','ترس‌های خاص دیگر','مشکلات تمرکز','مشکلات حافظه','مشکلات تحصیلی','مشکلات تصمیم‌گیری','مشکلات خودسازماندهی','افکار وسواسی','افکار خودکشی','افکار آزاردهنده دیگر','سردرگمی','تنش زناشویی','مشکلات در کار','مشکلات در مدرسه','ترس از مکان‌های عمومی','مشکلات ارتباطی','انزوای اجتماعی','تحریک‌پذیری','تعارض با والدین','تعارض با فرزندان','نگرانی درباره فرزندان','غم و اندوه','درد','مشکلات خواب','سرگیجه','سردرد','خستگی','مشکلات جنسی','اختلال خوردن','سوء مصرف مواد','مشکلات حرکتی','آزار جسمی یا جنسی'],
-    },
     ratingLeft: 'کاملاً مخالفم', ratingRight: 'کاملاً موافقم',
     btnBack: '→ بازگشت', btnNext: 'بعدی ←',
     skipNote: '',
-    tyTitle: 'ممنون',
     tyBody: 'پاسخ‌های شما ثبت شد و به تحقیقات دانشگاه مک‌مستر کمک خواهد کرد. از وقت و مشارکت شما متشکریم.',
-    downloadBtn: 'دانلود پاسخ‌های من (CSV)',
     sections: {
       moving: 'هنگام انتخاب محل سکونت جدید، موارد زیر تا چه حد بر تصمیم شما تأثیر می‌گذارند؟\n(۱ = اصلاً مشکلی نیست، ۱۰ = قطعاً اجتناب می‌کنم)',
       space: 'در صورت داشتن فضای کافی، آیا موارد زیر را در فضای شخصی (خانه یا کار) دارید یا ترجیح می‌دهید داشته باشید؟',
@@ -761,58 +518,10 @@ const T = {
   },
   ru: {
     dir: 'ltr',
-    demoBadge: 'Информация об участнике',
-    demoTitle: 'Перед началом, расскажите о себе',
-    genderM: 'М', genderF: 'Ж', handR: 'Правая', handL: 'Левая',
-    beginBtn: 'Начать оценку →',
-    labels: {
-      sec1:'Личная информация', sec2:'Семейный анамнез', sec3:'Сведения о здоровье', sec4:'Семейная медицинская история', sec5:'История занятости', sec6:'Психологические проблемы',
-      fname:'Имя(имена)', lname:'Фамилия', hand:'Ведущая рука', gender:'Пол',
-      address:'Адрес', postalCode:'Почтовый индекс', telDay:'Тел. (дневное)', telEve:'Тел. (вечернее)',
-      langs:'Языки общения', dob:'Дата рождения', age:'Возраст', pob:'Место рождения', nationality:'Национальность',
-      immigrated:'Эмигрировали? (когда / откуда / в каком возрасте)',
-      parentsAge:'Возраст родителей при вашем рождении (отец / мать)',
-      birthOrder:'Порядок рождения: № ___ из ___ детей в семье',
-      siblingDiff:'Разница в возрасте между вами и братьями/сёстрами',
-      parentProf:'Профессия родителей (отец / мать / братья и сёстры)',
-      relParents:'Отношения в детстве — между родителями',
-      relParentsYou:'Отношения в детстве — родители и вы',
-      relParentsSib:'Отношения в детстве — родители и братья/сёстры',
-      relSibYou:'Отношения в детстве — братья/сёстры и вы',
-      marital:'Семейное положение', maritalHow:'Если в браке/гражданском браке — как долго и возраст/профессия партнёра',
-      children:'Дети (возраст и пол)', pets:'Домашние животные?',
-      living:'Жилищные условия',
-      edu:'Образование (когда, специальность)',
-      hobbyPre:'Хобби до 16 лет', hobbyNow:'Хобби сейчас',
-      weight:'Вес', height:'Рост', bloodType:'Группа крови',
-      traumas:'Травмы и/или несчастные случаи (год)',
-      surgeries:'Операции в прошлом',
-      healthHist:'История болезней: синуситы, астма, диабет, эпилепсия, мигрень, слух/зрение, сердце, давление, психиатрические, щитовидная железа, проблемы со сном и др.',
-      alcohol:'Употребление алкоголя (как долго и сколько)', smoking:'Курение',
-      drugs:'Другие вещества (что, когда, сколько)',
-      medication:'Принимаемые лекарства и дозировка',
-      diet:'Ограничения в питании (вегетарианство? религиозные? финансовые?)',
-      meals:'Время приёма пищи — укажите самый большой приём (завтрак / обед / ужин)',
-      exercise:'Часов в неделю на прогулки и физические упражнения',
-      sleepPat:'Режим сна — желаемое/фактическое время пробуждения; отхода ко сну; время засыпания; часов сна',
-      consciousness:'Теряли ли вы сознание? Если да — когда и что произошло',
-      psychEpisodes:'Случаи, требовавшие помощи психолога или психиатра (почему и когда)',
-      famFather:'Семейная история — Отец', famMother:'Семейная история — Мать',
-      famGrand:'Семейная история — Бабушки/Дедушки',
-      famSib:'Семейная история — Брат/Сестра', famChild:'Семейная история — Дети',
-      workPos:'Должность', workStart:'Начало этой работы (когда)',
-      workTasks:'Задачи и обязанности', workPrev:'Предыдущие должности (что и когда)',
-      concerns:'Психологические проблемы (отметьте всё, что подходит)',
-      maritalOptions:['Выберите...','Не в браке','Женат/замужем','Гражданский брак','Раздельно','В разводе','Вдовец/вдова'],
-      livingOptions:['Выберите...','Живу с родителями','Аренда','Своя квартира','Свой дом'],
-      concernsList:['Злость','Перепады настроения','Стресс','Депрессия / потеря интереса','Проблемы с самооценкой','Тревожность','Кошмары','Страх вождения','Специфические страхи','Проблемы с концентрацией','Проблемы с памятью','Трудности в учёбе','Проблемы с принятием решений','Проблемы с самоорганизацией','Навязчивые мысли','Суицидальные мысли','Другие тревожные мысли','Спутанность сознания','Напряжённость в браке','Проблемы на работе','Проблемы в учёбе','Страх публичных/социальных мест','Трудности в общении','Социальная изоляция','Раздражительность','Конфликт с родителями','Конфликт с детьми','Беспокойство о детях','Горе','Боль','Проблемы со сном','Головокружение','Головные боли','Усталость','Сексуальные трудности','Расстройство пищевого поведения','Злоупотребление веществами','Проблемы с подвижностью','Физическое или сексуальное насилие'],
-    },
     ratingLeft: 'Совершенно не согласен', ratingRight: 'Совершенно согласен',
     btnBack: '← Назад', btnNext: 'Далее →',
     skipNote: '',
-    tyTitle: 'Спасибо',
     tyBody: 'Ваши ответы записаны и внесут вклад в текущие исследования. Благодарим вас за участие.',
-    downloadBtn: 'Скачать мои ответы (CSV)',
     sections: {
       moving: 'При выборе места для переезда, насколько эти факторы повлияют на ваш выбор?\n(1 = не проблема, 10 = точно избегать)',
       space: 'Если позволяет место, есть ли у вас (или хотели бы иметь) следующее в личном пространстве?',
@@ -1299,7 +1008,7 @@ const QUESTIONS = {
     {s:'moving', q:'Недостаток личного общения с профессиональным или хобби-сообществом (при наличии Интернета)'},
     {s:'moving', q:'Мало возможностей для езды на велосипеде, длительных прогулок или бега трусцой'},
     {s:'moving', q:'Место не использует современные технологии'},
-    {s:'moving', q:'Насколько близко вы сейчас живёте к месту, где жили в детстве (1 - другой континент, 10 - до 50 км)'},
+    {s:'moving', q:'Насколько близко вы сейчас живёте к месту, где жили в детстве (1 - другой континент, 10 - до 50 км)', special:true},
     {s:'tv', q:'Спортивные трансляции'},
     {s:'tv', q:'Боевики или шоу о выживании'},
     {s:'tv', q:'Новости индустрии развлечений'},
@@ -1430,83 +1139,20 @@ const QUESTIONS = {
 let lang = 'en';
 let currentQ = 0;
 let answers = {};
-let demographics = {};
-let radioSelections = { gender: '', hand: '' };
-let checkedConcerns = new Set();
 const TOTAL = 144;
-const PARTICIPANT_KEY = 'fet_participant';
-const DEV_MODE = true; // ← set false before going live
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBELLDjEiCApI85nDOnmA9UGnBMnJa8IrRbn0pc0mSPznmWAJGj1Xme4FolMsIZ0V11A/exec";
-// Part 1 done? participant-info.html clears fet_participant on submit and keeps only fet_active_session
-function hasParticipantInfo(){
-  const p=getParticipant(); if(p&&p.data&&p.data.nickname) return true;
-  try{ const s=JSON.parse(localStorage.getItem('fet_active_session')||'null'); return !!(s&&s.participantID); }catch(e){ return false; }
-}
-function getParticipant(){ try{ const r=localStorage.getItem(PARTICIPANT_KEY); return r?JSON.parse(r):null; }catch(e){return null;} }
-function loadParticipantIntoDemographics(){
-  const p=getParticipant();
-  if(p&&p.data){
-    demographics=Object.assign({},p.data,{gender:p.radioState?.gender,hand:p.radioState?.hand});
-    // Also fill visible form inputs if demoContainer is shown
-    Object.entries(p.data).forEach(([k,v])=>{ const el=document.getElementById('inp-'+k); if(el&&v!==undefined) el.value=v; });
-    if(p.radioState?.gender){ radioSelections.gender=p.radioState.gender; selectRadio('gender',p.radioState.gender); }
-    if(p.radioState?.hand){ radioSelections.hand=p.radioState.hand; selectRadio('hand',p.radioState.hand); }
-  }
-}
 
 /* ── SAVE / RESTORE ── */
 const SEP_KEY = 'sep_stq_progress';
 function saveProgress(){
-  const p=getParticipant();
-  const mergedDemo = p&&p.data ? Object.assign({},demographics,p.data,{gender:p.radioState?.gender,hand:p.radioState?.hand}) : demographics;
-  localStorage.setItem(SEP_KEY, JSON.stringify({
-    lang, currentQ, answers, demographics: mergedDemo, sepStartTime,
-    radioSelections, checkedConcerns: [...checkedConcerns],
-    phase: document.getElementById('qContainer').classList.contains('active') ? 'q' : 'demo'
-  }));
+  localStorage.setItem(SEP_KEY, JSON.stringify({ lang, currentQ, answers, sepStartTime }));
   scheduleServerProgress();
 }
 function clearProgress(){ localStorage.removeItem(SEP_KEY); }
 
-/* ── DEVICE ID + SERVER PROGRESS (continue on another device) ── */
-function getDeviceId(){
-  try{
-    let d = localStorage.getItem('fet_device_id');
-    if(!/^D-[A-Za-z0-9]{12}$/.test(d||'')){
-      const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
-      const r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(12)) : Array.from({length:12},()=>Math.floor(Math.random()*256));
-      d = 'D-' + Array.from(r, x=>A[x % A.length]).join('');
-      localStorage.setItem('fet_device_id', d);
-    }
-    return d;
-  }catch(e){ return ''; }
-}
-function sessionPid(){
-  try{ const s=JSON.parse(localStorage.getItem('fet_active_session')||'null'); return (s&&s.participantID)||''; }catch(e){ return ''; }
-}
-let _srvTimer = null, _srvDone = false;
-function sendServerProgress(){
-  const pid = sessionPid(); if(!pid || _srvDone) return;
-  let progress = null; try{ progress = JSON.parse(localStorage.getItem('sep_stq_progress')||'null'); }catch(e){}
-  if(!progress) return;
-  const body = new URLSearchParams();
-  body.append('payload', JSON.stringify({ form:'PROGRESS', test:'sep', participantID:pid, deviceId:getDeviceId(), progress }));
-  try{
-    if(navigator.sendBeacon){
-      const blob = new Blob([body.toString()], {type:'application/x-www-form-urlencoded;charset=UTF-8'});
-      if(navigator.sendBeacon(GOOGLE_SCRIPT_URL, blob)) return;
-    }
-  }catch(e){}
-  try{ fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body.toString(),keepalive:true}); }catch(e){}
-}
-function scheduleServerProgress(){
-  if(_srvTimer || _srvDone) return;
-  _srvTimer = setTimeout(()=>{ _srvTimer = null; sendServerProgress(); }, 15000);
-}
-function stopServerProgress(){ _srvDone = true; if(_srvTimer){ clearTimeout(_srvTimer); _srvTimer = null; } }
-document.addEventListener('visibilitychange', ()=>{
-  if(document.visibilityState === 'hidden' && _srvTimer){ clearTimeout(_srvTimer); _srvTimer = null; sendServerProgress(); }
-});
+/* ── SERVER PROGRESS (continue on another device) ── */
+const _sync = fetProgressSync('sep', 'sep_stq_progress');
+function scheduleServerProgress(){ _sync.schedule(); }
+function stopServerProgress(){ _sync.stop(); }
 
 function checkSaved(){
   // Always show the language modal — never auto-start
@@ -1561,11 +1207,6 @@ function restoreProgress(){
     const s = JSON.parse(localStorage.getItem(SEP_KEY));
     lang=s.lang; currentQ=s.currentQ||0; answers=s.answers||{};
     sepStartTime = s.sepStartTime || Date.now();
-    demographics=s.demographics||{}; radioSelections=s.radioSelections||{gender:'',hand:''};
-    checkedConcerns=new Set(s.checkedConcerns||[]);
-    // Merge latest participant info on top
-    const p=getParticipant();
-    if(p&&p.data){ demographics=Object.assign({},demographics,p.data,{gender:p.radioState?.gender,hand:p.radioState?.hand}); }
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', T[lang]?.dir||'ltr');
     document.getElementById('langOverlay').style.display='none';
@@ -1573,8 +1214,7 @@ function restoreProgress(){
     if(!orderRedirect(lang)){
       document.getElementById('qContainer').classList.add('active');
       renderQuestion();
-    } else { return; }
-    updateProgressBar();
+    }
   } catch(e){}
 }
 
@@ -1593,8 +1233,6 @@ function startForm(selectedLang) {
   document.documentElement.setAttribute('lang', lang);
   document.documentElement.setAttribute('dir', T[lang].dir);
   document.getElementById('langOverlay').style.display = 'none';
-  applyDemoTranslations();
-  loadParticipantIntoDemographics();
   if(!orderRedirect(lang)){
     // Parts 1 and 2 done — go straight to questions
     document.getElementById('qContainer').classList.add('active');
@@ -1602,148 +1240,11 @@ function startForm(selectedLang) {
   }
 }
 
-function applyDemoTranslations() {
-  const t = T[lang];
-  const L = t.labels;
-  const set = (id, val) => { const el = document.getElementById(id); if(el && val !== undefined) el.textContent = val; };
-  
-  set('demoBadge', t.demoBadge);
-  document.getElementById('demoTitle').innerHTML = t.demoTitle;
-  set('gender-m', t.genderM);
-  set('gender-f', t.genderF);
-  set('hand-r', t.handR);
-  set('hand-l', t.handL);
 
-  // Apply all field labels
-  const labelMap = {
-    'lbl-fname':L.fname,'lbl-lname':L.lname,'lbl-age':L.age,'lbl-dob':L.dob,
-    'lbl-gender':L.gender,'lbl-hand':L.hand,'lbl-pob':L.pob,'lbl-nationality':L.nationality,
-    'lbl-address':L.address,'lbl-postalCode':L.postalCode,'lbl-telDay':L.telDay,'lbl-telEve':L.telEve,
-    'lbl-langs':L.langs,'lbl-immigrated':L.immigrated,'lbl-parentsAge':L.parentsAge,
-    'lbl-birthOrder':L.birthOrder,'lbl-siblingDiff':L.siblingDiff,'lbl-parentProf':L.parentProf,
-    'lbl-relParents':L.relParents,'lbl-relParentsYou':L.relParentsYou,
-    'lbl-relParentsSib':L.relParentsSib,'lbl-relSibYou':L.relSibYou,
-    'lbl-marital':L.marital,'lbl-maritalHow':L.maritalHow,'lbl-children':L.children,
-    'lbl-pets':L.pets,'lbl-living':L.living,'lbl-edu':L.edu,
-    'lbl-hobbyPre':L.hobbyPre,'lbl-hobbyNow':L.hobbyNow,
-    'lbl-weight':L.weight,'lbl-height':L.height,'lbl-bloodType':L.bloodType,
-    'lbl-traumas':L.traumas,'lbl-surgeries':L.surgeries,'lbl-healthHist':L.healthHist,
-    'lbl-alcohol':L.alcohol,'lbl-smoking':L.smoking,'lbl-drugs':L.drugs,
-    'lbl-medication':L.medication,'lbl-diet':L.diet,'lbl-meals':L.meals,
-    'lbl-exercise':L.exercise,'lbl-sleepPat':L.sleepPat,
-    'lbl-consciousness':L.consciousness,'lbl-psychEpisodes':L.psychEpisodes,
-    'lbl-famFather':L.famFather,'lbl-famMother':L.famMother,'lbl-famGrand':L.famGrand,
-    'lbl-famSib':L.famSib,'lbl-famChild':L.famChild,
-    'lbl-workPos':L.workPos,'lbl-workStart':L.workStart,
-    'lbl-workTasks':L.workTasks,'lbl-workPrev':L.workPrev,'lbl-concerns':L.concerns,
-  };
-  Object.entries(labelMap).forEach(([id, val]) => set(id, val));
 
-  // Translate select options
-  const maritalSel = document.getElementById('inp-marital');
-  if(maritalSel && L.maritalOptions) {
-    [...maritalSel.options].forEach((opt, i) => { if(L.maritalOptions[i]) opt.text = L.maritalOptions[i]; });
-  }
-  const livingSel = document.getElementById('inp-living');
-  if(livingSel && L.livingOptions) {
-    [...livingSel.options].forEach((opt, i) => { if(L.livingOptions[i]) opt.text = L.livingOptions[i]; });
-  }
 
-  // Begin button
-  const beginBtn = document.querySelector('#demoContainer .nav-btn.primary');
-  if(beginBtn) beginBtn.textContent = t.beginBtn;
 
-  // Section titles
-  ['sec1','sec2','sec3','sec4','sec5','sec6'].forEach(s => {
-    const el = document.getElementById('demo-'+s);
-    if(el && L[s]) el.textContent = L[s];
-  });
-
-  // Render concerns checkboxes
-  const grid = document.getElementById('concernsGrid');
-  if(grid && L.concernsList) {
-    grid.innerHTML = '';
-    L.concernsList.forEach((c, i) => {
-      const div = document.createElement('div');
-      div.className = 'concern-item' + (checkedConcerns.has(i) ? ' checked' : '');
-      div.innerHTML = '<div class="concern-check"></div><span>' + c + '</span>';
-      div.onclick = () => { checkedConcerns.has(i) ? checkedConcerns.delete(i) : checkedConcerns.add(i); div.classList.toggle('checked'); };
-      grid.appendChild(div);
-    });
-  }
-}
-
-// ── THEME ──
-const SUN  = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
-const MOON = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
-const _html = document.documentElement;
-const _btn  = document.getElementById('themeToggle');
-const _icon = document.getElementById('toggleIcon');
-const _saved = localStorage.getItem('fet-theme');
-if (_saved) _applyTheme(_saved);
-_btn.addEventListener('click', () => _applyTheme(_html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
-function _applyTheme(t) { _html.setAttribute('data-theme', t); localStorage.setItem('fet-theme', t); _icon.innerHTML = t === 'dark' ? MOON : SUN; }
-
-function selectRadio(group, val) {
-  radioSelections[group] = val;
-  if (group === 'gender') {
-    document.getElementById('gender-m').classList.toggle('selected', val === 'm');
-    document.getElementById('gender-f').classList.toggle('selected', val === 'f');
-  } else {
-    document.getElementById('hand-r').classList.toggle('selected', val === 'r');
-    document.getElementById('hand-l').classList.toggle('selected', val === 'l');
-  }
-}
-
-function startQuestions() {
-  const p = getParticipant();
-  if(p && p.data) {
-    // Use participant-info data directly — no need to read demo inputs
-    demographics = Object.assign({}, p.data, {
-      gender: p.radioState?.gender || '',
-      dominant_hand: p.radioState?.hand || '',
-      language: lang, timestamp: new Date().toISOString()
-    });
-  } else {
-    const getVal = id => { const el = document.getElementById(id); return el ? el.value : ''; };
-    demographics = {
-      first_name: getVal('inp-fname'), last_name: getVal('inp-lname'),
-      age: getVal('inp-age'), date_of_birth: getVal('inp-dob'),
-      gender: radioSelections.gender, dominant_hand: radioSelections.hand,
-      place_of_birth: getVal('inp-pob'), nationality: getVal('inp-nationality'),
-      address: getVal('inp-address'), postal_code: getVal('inp-postalCode'),
-      tel_daytime: getVal('inp-telDay'), tel_evening: getVal('inp-telEve'),
-      languages_spoken: getVal('inp-langs'), immigrated: getVal('inp-immigrated'),
-      parents_age_at_birth: getVal('inp-parentsAge'), birth_order: getVal('inp-birthOrder'),
-      sibling_age_diff: getVal('inp-siblingDiff'), parents_profession: getVal('inp-parentProf'),
-      rel_parents: getVal('inp-relParents'), rel_parents_you: getVal('inp-relParentsYou'),
-      rel_parents_sib: getVal('inp-relParentsSib'), rel_sib_you: getVal('inp-relSibYou'),
-      marital_status: getVal('inp-marital'), marital_details: getVal('inp-maritalHow'),
-      children: getVal('inp-children'), pets: getVal('inp-pets'),
-      living_arrangements: getVal('inp-living'), education: getVal('inp-edu'),
-      hobby_before_16: getVal('inp-hobbyPre'), hobby_now: getVal('inp-hobbyNow'),
-      weight: getVal('inp-weight'), height: getVal('inp-height'), blood_type: getVal('inp-bloodType'),
-      exercise_hours_per_week: getVal('inp-exercise'),
-      traumas: getVal('inp-traumas'), past_surgeries: getVal('inp-surgeries'),
-      health_history: getVal('inp-healthHist'), alcohol: getVal('inp-alcohol'),
-      smoking: getVal('inp-smoking'), drugs: getVal('inp-drugs'),
-      medication: getVal('inp-medication'), diet: getVal('inp-diet'),
-      meals: getVal('inp-meals'), sleep_pattern: getVal('inp-sleepPat'),
-      lost_consciousness: getVal('inp-consciousness'), psych_episodes: getVal('inp-psychEpisodes'),
-      fam_history_father: getVal('inp-famFather'), fam_history_mother: getVal('inp-famMother'),
-      fam_history_grandparents: getVal('inp-famGrand'), fam_history_siblings: getVal('inp-famSib'),
-      fam_history_children: getVal('inp-famChild'),
-      work_position: getVal('inp-workPos'), work_started: getVal('inp-workStart'),
-      work_tasks: getVal('inp-workTasks'), work_previous: getVal('inp-workPrev'),
-      psychological_concerns: [...checkedConcerns].join(', '),
-      language: lang, timestamp: new Date().toISOString()
-    };
-  }
-  document.getElementById('demoContainer').classList.remove('active');
-  document.getElementById('qContainer').classList.add('active');
-  currentQ = 0;
-  renderQuestion();
-}
+fetInitTheme();
 
 // ===== RENDER QUESTION =====
 function renderQuestion() {
@@ -1818,21 +1319,12 @@ function submitSEPToSheets(){
     ? Math.round((sepEndTime - sepStartTime) / 60000 * 10) / 10
     : null;
 
-  let participantID = 'UNKNOWN';
-  try {
-    const session = localStorage.getItem('fet_active_session');
-    if(session) participantID = JSON.parse(session).participantID || 'UNKNOWN';
-  } catch(e){}
-  if(participantID === 'UNKNOWN'){
-    const p = getParticipant();
-    participantID = p?.participantID || p?.data?.id || 'UNKNOWN';
-  }
+  const participantID = fetSubmitPid();
 
   const payload = {
     form: 'SEP-STQ',
     participantID,
     language: lang,
-    demographics,
     answers,
     testStartTime:   sepStartTime ? new Date(sepStartTime).toISOString() : null,
     testEndTime:     new Date(sepEndTime).toISOString(),
@@ -1846,33 +1338,11 @@ function submitSEPToSheets(){
       participantID, lang, answers, completedAt: payload.submittedAt, durationMin
     }));
   }catch(e){}
-  const body = new URLSearchParams();
-  body.append('payload', JSON.stringify(payload));
-  try {
-    if(navigator.sendBeacon){
-      const blob = new Blob([body.toString()], {type:'application/x-www-form-urlencoded;charset=UTF-8'});
-      const sent = navigator.sendBeacon(GOOGLE_SCRIPT_URL, blob);
-      if(sent){
-        // All 3 parts done — clear session so next participant starts fresh
-        localStorage.removeItem('fet_active_session');
-        localStorage.removeItem('stq77_progress');
-        localStorage.removeItem('sep_stq_progress');
-        console.log('SEP-STQ sent, session cleared');
-        return;
-      }
-    }
-  } catch(e){ console.warn('sendBeacon failed', e); }
-  try {
-    fetch(GOOGLE_SCRIPT_URL, {
-      method:'POST', mode:'no-cors',
-      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
-      body: body.toString(), keepalive: true
-    });
-    localStorage.removeItem('fet_active_session');
-    localStorage.removeItem('stq77_progress');
-    localStorage.removeItem('sep_stq_progress');
-    console.log('SEP-STQ sent via fetch, session cleared');
-  } catch(e){ console.error('SEP-STQ Sheets error:', e); }
+  apiBeacon(payload);
+  // All 3 parts done — clear session so the next participant starts fresh
+  localStorage.removeItem('fet_active_session');
+  localStorage.removeItem('stq77_progress');
+  localStorage.removeItem('sep_stq_progress');
 }
 
 function showThankYou() {
