@@ -242,7 +242,7 @@ function checkSaved(){
 function restoreProgress(){
   try {
     const s = JSON.parse(localStorage.getItem(STQ_KEY));
-    lang=s.lang; current=s.current; answers=s.answers;
+    lang=s.lang; current=s.current; answers=s.answers; fetExit.setLang(lang);
     testStartTime = s.testStartTime || Date.now();   // keep the original start so duration stays honest
     const u=UI[lang];
     document.documentElement.lang=lang; document.documentElement.dir=u.dir;
@@ -264,6 +264,7 @@ let testEndTime   = null;
 
 function startForm(l){
   lang=l; const u=UI[l];
+  fetExit.setLang(l);
   testStartTime = Date.now(); // ← start timer when Begin is clicked
   document.documentElement.lang=l; document.documentElement.dir=u.dir;
   // Translate time warning
@@ -331,6 +332,8 @@ function showThanks(){
   clearProgress();
 }
 fetInitTheme();
+// "Exit and clear survey" button (fet-common.js) — shown as soon as the page opens
+fetExit.mount((fetReadJSON('fet_active_session') || {}).lang || 'en');
 function updateProgress(done=false){ let total=77, val=0; if($('qContainer').classList.contains('active')) val=(current+1)/total*100; if(done) val=100; $('progressFill').style.width=val+'%'; $('progressInfo').textContent = done ? 'Complete' : ($('qContainer').classList.contains('active') ? `${current+1} / ${total}` : 'STQ-77'); }
 // Parts must be taken in order: Part 1 → Part 2 → Part 3
 if(!hasParticipantInfo()){

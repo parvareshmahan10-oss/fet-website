@@ -139,3 +139,162 @@ function fetProgressSync(test, storageKey){
     stop(){ done = true; if(timer){ clearTimeout(timer); timer = null; } }
   };
 }
+
+/* ── Consent ──
+   consent.html shows the consent letter; agreeing stores a record in this browser.
+   Part 1 does not open without it, and the record is sent to the sheet with the nickname.  */
+// Label of the consent text on consent.html. Change it whenever that text changes.
+const CONSENT_VERSION  = 'draft-20261212';
+// true = the consent text is a draft that the ethics board has not approved yet
+// (consent.html then shows a notice). Set to false once the approved text is in place.
+const CONSENT_IS_DRAFT = true;
+
+function fetConsent(){
+  const c = fetReadJSON('fet_consent');
+  return (c && c.v === CONSENT_VERSION && c.at) ? { v:c.v, at:c.at, lang:c.lang || '' } : null;
+}
+function fetGiveConsent(lang){
+  localStorage.setItem('fet_consent', JSON.stringify({ v:CONSENT_VERSION, at:new Date().toISOString(), lang:lang || '' }));
+}
+// Sends the visitor to the consent page unless they have agreed. Returns true when it redirects.
+function fetNeedConsent(lang){
+  if(fetConsent()) return false;
+  location.replace('consent.html' + (lang ? '?lang=' + encodeURIComponent(lang) : ''));
+  return true;
+}
+
+/* ── "Exit and clear survey" (withdrawing from the study) ──
+   fetExit.mount(lang) puts the button at the top of the page. Confirming deletes the
+   participant's row in the sheet and everything this browser has stored, then goes home. */
+const FET_LOCAL_KEYS = ['fet_participant','fet_active_session','stq77_progress','sep_stq_progress','fet_stq77_result','fet_sep_result','fet_consent'];
+function fetClearLocal(){
+  FET_LOCAL_KEYS.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+}
+const FET_EXIT_T = {
+  en:{ btn:'Exit and clear survey', title:'Exit and clear survey?',
+       body:'All the answers you have given in this study will be deleted. This cannot be undone.',
+       yes:'Yes, delete my answers', no:'No, continue', working:'Deleting…',
+       fail:'Your answers could not be deleted. Please check your internet connection and try again.',
+       late:'Your answers have already been submitted, so they can no longer be withdrawn.',
+       done:'You have left the study. All your answers have been deleted.' },
+  fa:{ btn:'خروج و پاک‌کردن پاسخ‌ها', title:'خروج و پاک‌کردن پاسخ‌ها؟',
+       body:'همه‌ی پاسخ‌هایی که در این مطالعه داده‌اید پاک می‌شود. این کار قابل بازگشت نیست.',
+       yes:'بله، پاسخ‌هایم را پاک کن', no:'نه، ادامه می‌دهم', working:'در حال پاک‌کردن…',
+       fail:'پاک‌کردن پاسخ‌ها انجام نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.',
+       late:'پاسخ‌های شما قبلاً ثبت نهایی شده و دیگر قابل حذف نیست.',
+       done:'شما از مطالعه خارج شدید. همه‌ی پاسخ‌هایتان پاک شد.' },
+  ar:{ btn:'الخروج ومسح الإجابات', title:'الخروج ومسح الإجابات؟',
+       body:'سيتم حذف جميع الإجابات التي قدمتها في هذه الدراسة. لا يمكن التراجع عن ذلك.',
+       yes:'نعم، احذف إجاباتي', no:'لا، أريد المتابعة', working:'جارٍ الحذف…',
+       fail:'تعذّر حذف إجاباتك. تحقق من اتصال الإنترنت وحاول مرة أخرى.',
+       late:'تم إرسال إجاباتك نهائياً، ولا يمكن سحبها بعد الآن.',
+       done:'لقد خرجت من الدراسة. تم حذف جميع إجاباتك.' },
+  ru:{ btn:'Выйти и удалить ответы', title:'Выйти и удалить ответы?',
+       body:'Все ответы, которые вы дали в этом исследовании, будут удалены. Это действие нельзя отменить.',
+       yes:'Да, удалить мои ответы', no:'Нет, продолжить', working:'Удаление…',
+       fail:'Не удалось удалить ваши ответы. Проверьте подключение к интернету и попробуйте ещё раз.',
+       late:'Ваши ответы уже отправлены, и отозвать их больше нельзя.',
+       done:'Вы вышли из исследования. Все ваши ответы удалены.' }
+};
+const fetExit = (function(){
+  let lang = 'en', btn = null, ov = null, busy = false;
+  const T = () => FET_EXIT_T[lang] || FET_EXIT_T.en;
+  const rtl = () => lang === 'fa' || lang === 'ar';
+  const CSS = `
+.fet-exit{position:fixed;top:46px;right:1.2rem;z-index:1090;font:600 .7rem/1.1 Arial,Helvetica,sans-serif;letter-spacing:.03em;color:var(--muted,#2a4838);background:var(--surface,#fff);border:1.5px solid var(--line,rgba(30,60,30,.35));border-radius:999px;padding:.42rem .75rem;cursor:pointer;transition:color .2s,border-color .2s}
+.fet-exit[dir=rtl]{top:10px;right:auto;left:1.2rem;letter-spacing:0;font-family:'Vazirmatn','Noto Sans Arabic',Arial,sans-serif;font-size:.74rem}
+.fet-exit:hover,.fet-exit:focus-visible{color:#b3261e;border-color:#b3261e;outline:none}
+.fet-exit[hidden]{display:none}
+.fet-exit-ov{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:1.2rem;background:rgba(8,14,24,.6)}
+.fet-exit-ov.open{display:flex}
+.fet-exit-box{width:100%;max-width:430px;background:var(--bg,#f0ede6);color:var(--ink,#0d1b2e);border:1.5px solid var(--line,rgba(30,60,30,.35));border-radius:18px;padding:1.5rem 1.5rem 1.3rem;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:Arial,Helvetica,sans-serif}
+.fet-exit-box[dir=rtl]{font-family:'Vazirmatn','Noto Sans Arabic',Arial,sans-serif}
+.fet-exit-box h2{font-size:1.15rem;line-height:1.35;margin:0 0 .6rem}
+.fet-exit-box p{font-size:.95rem;line-height:1.6;margin:0 0 1.1rem}
+.fet-exit-err{color:#b3261e;font-weight:600;display:none}
+.fet-exit-err.on{display:block}
+.fet-exit-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.fet-exit-row button{flex:1 1 150px;font:700 .86rem/1.2 inherit;font-family:inherit;padding:.75rem .9rem;border-radius:999px;cursor:pointer;border:1.5px solid var(--line,rgba(30,60,30,.35));background:transparent;color:var(--ink,#0d1b2e)}
+.fet-exit-row .fet-exit-yes{background:#b3261e;border-color:#b3261e;color:#fff}
+.fet-exit-row button:disabled{opacity:.6;cursor:default}
+.fet-left{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:3000;width:max-content;max-width:min(92vw,520px);background:#12301f;color:#fff;border:1.5px solid rgba(255,255,255,.4);font:600 .9rem/1.5 Arial,Helvetica,sans-serif;padding:.8rem 1.2rem;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;text-align:center}
+.fet-left[dir=rtl]{font-family:'Vazirmatn','Noto Sans Arabic',Arial,sans-serif}`;
+  function addCss(){
+    if(document.getElementById('fetExitCss')) return;
+    const st = document.createElement('style'); st.id = 'fetExitCss'; st.textContent = CSS; document.head.appendChild(st);
+  }
+  function build(){
+    if(btn) return;
+    btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'fet-exit'; btn.id = 'fetExitBtn';
+    btn.addEventListener('click', open);
+    ov = document.createElement('div');
+    ov.className = 'fet-exit-ov'; ov.id = 'fetExitModal';
+    ov.innerHTML = '<div class="fet-exit-box" role="dialog" aria-modal="true" aria-labelledby="fetExitTitle">' +
+      '<h2 id="fetExitTitle"></h2><p id="fetExitBody"></p><p class="fet-exit-err" id="fetExitErr" role="alert"></p>' +
+      '<div class="fet-exit-row"><button type="button" class="fet-exit-no" id="fetExitNo"></button><button type="button" class="fet-exit-yes" id="fetExitYes"></button></div></div>';
+    ov.addEventListener('click', e=>{ if(e.target === ov) close(); });
+    document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && ov.classList.contains('open')) close(); });
+    document.body.appendChild(btn); document.body.appendChild(ov);
+    ov.querySelector('#fetExitNo').addEventListener('click', close);
+    ov.querySelector('#fetExitYes').addEventListener('click', confirmExit);
+  }
+  function paint(){
+    const t = T(), dir = rtl() ? 'rtl' : 'ltr';
+    btn.textContent = t.btn; btn.setAttribute('dir', dir);
+    const box = ov.querySelector('.fet-exit-box'); box.setAttribute('dir', dir);
+    ov.querySelector('#fetExitTitle').textContent = t.title;
+    ov.querySelector('#fetExitBody').textContent = t.body;
+    ov.querySelector('#fetExitNo').textContent = t.no;
+    ov.querySelector('#fetExitYes').textContent = busy ? t.working : t.yes;
+  }
+  function showErr(msg){
+    const e = ov.querySelector('#fetExitErr');
+    e.textContent = msg || ''; e.classList.toggle('on', !!msg);
+  }
+  function open(){ if(busy) return; showErr(''); paint(); ov.classList.add('open'); ov.querySelector('#fetExitNo').focus(); }
+  function close(){ if(busy) return; ov.classList.remove('open'); }
+  function setBusy(b){
+    busy = b;
+    ov.querySelector('#fetExitYes').disabled = b; ov.querySelector('#fetExitNo').disabled = b;
+    ov.querySelector('#fetExitYes').textContent = b ? T().working : T().yes;
+  }
+  async function confirmExit(){
+    if(busy) return;
+    setBusy(true); showErr('');
+    const p = getParticipant();
+    const pid = sessionPid() || (p && p.participantID) || '';
+    if(/^FET-\d{8}-[A-Z0-9]{4}$/.test(pid)){
+      let r = null;
+      try{ r = await apiPost({ form:'WITHDRAW', participantID:pid, deviceId:getDeviceId() }); }catch(e){ r = null; }
+      if(!r || !r.ok){
+        setBusy(false);
+        showErr(r && r.status === 'submitted' ? T().late : T().fail);
+        return;                              // nothing is cleared in the browser unless the sheet was cleared
+      }
+    }
+    fetClearLocal();
+    try{ sessionStorage.setItem('fet_left', lang); }catch(e){}
+    location.href = 'index.html';
+  }
+  return {
+    // Show the button (call once the page knows its language)
+    mount(l){ if(l) lang = l; addCss(); build(); paint(); btn.hidden = false; },
+    setLang(l){ lang = l; if(btn) paint(); },
+    hide(){ if(btn){ busy = false; ov.classList.remove('open'); btn.hidden = true; } },
+    // On the home page: one-time notice after someone left the study
+    showLeftNotice(){
+      let l = null;
+      try{ l = sessionStorage.getItem('fet_left'); sessionStorage.removeItem('fet_left'); }catch(e){}
+      if(!l) return;
+      addCss();
+      const n = document.createElement('div');
+      n.className = 'fet-left'; n.id = 'fetLeftNotice'; n.setAttribute('role', 'status');
+      n.setAttribute('dir', (l === 'fa' || l === 'ar') ? 'rtl' : 'ltr');
+      n.textContent = (FET_EXIT_T[l] || FET_EXIT_T.en).done;
+      n.addEventListener('click', ()=> n.remove());
+      document.body.appendChild(n);
+      setTimeout(()=>{ if(n.parentNode) n.remove(); }, 12000);
+    }
+  };
+})();

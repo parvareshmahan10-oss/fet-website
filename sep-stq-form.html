@@ -1205,7 +1205,7 @@ function checkSaved(){
 function restoreProgress(){
   try {
     const s = JSON.parse(localStorage.getItem(SEP_KEY));
-    lang=s.lang; currentQ=s.currentQ||0; answers=s.answers||{};
+    lang=s.lang; currentQ=s.currentQ||0; answers=s.answers||{}; fetExit.setLang(lang);
     sepStartTime = s.sepStartTime || Date.now();
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', T[lang]?.dir||'ltr');
@@ -1230,6 +1230,7 @@ function startForm(selectedLang) {
   if(tw) tw.textContent = timeWarnT[selectedLang] || timeWarnT.en;
   sepStartTime = Date.now(); // ← start timer
   lang = selectedLang;
+  fetExit.setLang(lang);
   document.documentElement.setAttribute('lang', lang);
   document.documentElement.setAttribute('dir', T[lang].dir);
   document.getElementById('langOverlay').style.display = 'none';
@@ -1245,6 +1246,8 @@ function startForm(selectedLang) {
 
 
 fetInitTheme();
+// "Exit and clear survey" button (fet-common.js) — shown as soon as the page opens
+fetExit.mount((fetReadJSON('fet_active_session') || {}).lang || 'en');
 
 // ===== RENDER QUESTION =====
 function renderQuestion() {
@@ -1346,6 +1349,7 @@ function submitSEPToSheets(){
 }
 
 function showThankYou() {
+  fetExit.hide();
   if(!hasSubmittedSEPToSheets){ hasSubmittedSEPToSheets=true; submitSEPToSheets(); }
   document.getElementById('qContainer').classList.remove('active');
   const ty = document.getElementById('thankYou');

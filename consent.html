@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Informed consent — FET</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth}
+:root,[data-theme="light"]{--bg:#f0ede6;--surface:rgba(255,255,255,.92);--surface2:#e5e1d8;--ink:#0d1b2e;--muted:#2a4838;--line:rgba(30,60,30,.35);--accent:#2a6644;--accent2:#1d4d31;--toggle-bg:rgba(42,102,68,.10);--toggle-border:rgba(42,102,68,.30);--toggle-knob:#2a6644}
+[data-theme="dark"]{--bg:#0d1b2e;--surface:rgba(18,32,56,.93);--surface2:#0a1626;--ink:#ffffff;--muted:#ffffff;--line:rgba(100,180,130,.40);--accent:#4aaa70;--accent2:#5ec888;--toggle-bg:rgba(74,170,112,.12);--toggle-border:rgba(74,170,112,.32);--toggle-knob:#4aaa70}
+body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;transition:background .4s,color .4s}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(80,60,30,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(80,60,30,.03) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(circle at center,black,transparent 80%)}
+
+.theme-toggle{position:fixed;top:10px;right:1.2rem;z-index:1100;display:flex;align-items:center;gap:.45rem;background:var(--toggle-bg);border:1px solid var(--toggle-border);border-radius:999px;padding:.28rem .55rem .28rem .42rem;cursor:pointer;transition:background .4s,border-color .4s,box-shadow .3s;backdrop-filter:blur(8px)}
+.theme-toggle:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.toggle-icon{width:14px;height:14px;color:var(--accent);flex-shrink:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .4s}
+[data-theme="dark"] .toggle-icon{transform:rotate(20deg)}
+.toggle-track{width:30px;height:17px;border-radius:999px;background:var(--surface);border:1px solid var(--line);position:relative;transition:background .4s,border-color .4s;flex-shrink:0}
+.toggle-knob{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--toggle-knob);box-shadow:0 1px 3px rgba(0,0,0,.20);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .4s}
+[data-theme="dark"] .toggle-knob{transform:translateX(13px)}
+
+.back-link{position:fixed;top:10px;left:1.2rem;z-index:90;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);background:var(--surface);padding:.45rem .7rem;border-radius:999px;border:2px solid var(--line);backdrop-filter:blur(8px);text-decoration:none}
+[dir=rtl] .back-link{left:auto;right:1.2rem;top:46px;letter-spacing:0}
+
+.wrap{max-width:780px;margin:0 auto;padding:5.2rem 1.2rem 4rem}
+.kicker{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.5rem}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin-bottom:1.1rem}
+[dir=rtl] .kicker{letter-spacing:0;font-size:.86rem}
+[dir=rtl] h1,[dir=rtl] .kicker,[dir=rtl] .note,[dir=rtl] .small,[dir=rtl] .btn,[dir=rtl] .back-link{font-family:'Vazirmatn','Noto Sans Arabic',Arial,sans-serif}
+
+.langs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.langs button{font:600 .9rem Arial,'Vazirmatn','Noto Sans Arabic',sans-serif;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:.5rem 1rem;cursor:pointer;transition:.2s}
+.langs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .langs button[aria-pressed="true"]{color:#0d1b2e}
+.note{font-size:.93rem;line-height:1.6;color:var(--muted);margin-bottom:1rem}
+.draft{font-size:.86rem;line-height:1.5;font-weight:700;color:#7a4b00;background:#fff3d6;border:1.5px solid #e0b24a;border-radius:12px;padding:.7rem .95rem;margin-bottom:1rem}
+
+.letter,.agree{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:1.7rem 1.6rem;text-align:left;font-family:Arial,Helvetica,sans-serif}
+.letter h2{font-size:1.25rem;line-height:1.35;margin-bottom:.9rem}
+.letter h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.5rem 0 .5rem}
+.letter p{font-size:.98rem;line-height:1.7;margin-bottom:.75rem}
+.letter .who{font-size:.93rem;line-height:1.6;color:var(--muted)}
+.agree{margin-top:1.1rem;border-color:var(--accent)}
+.agree h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem}
+.agree ol{padding-left:1.25rem;margin-bottom:1.3rem}
+.agree li{font-size:.98rem;line-height:1.65;margin-bottom:.5rem}
+
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{flex:1 1 200px;font:700 .95rem Arial,sans-serif;letter-spacing:.08em;padding:1rem 1.3rem;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--ink);transition:opacity .2s,transform .2s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .btn.primary{color:#0d1b2e}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+[dir=rtl] .btn{letter-spacing:0;font-size:1.02rem}
+.small{font-size:.85rem;color:var(--muted);margin-top:.8rem;line-height:1.5}
+@media(max-width:520px){ .wrap{padding-top:5.6rem} .letter,.agree{padding:1.3rem 1.1rem;border-radius:18px} }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-link" id="backLink">← FET Home</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+  <svg class="toggle-icon" id="toggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+  <span class="toggle-track"><span class="toggle-knob"></span></span>
+</button>
+
+<main class="wrap">
+  <div class="kicker" id="cKicker">Before you begin</div>
+  <h1 id="cTitle">Informed consent</h1>
+
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="fa">فارسی</button>
+    <button type="button" data-lang="ar">العربية</button>
+    <button type="button" data-lang="ru">Русский</button>
+  </div>
+  <p class="note" id="cLangNote" hidden></p>
+  <div class="draft" id="cDraft" lang="en" dir="ltr" hidden>Draft text — not yet approved by the ethics board. For testing only, not for real participants.</div>
+
+  <!-- ============================================================
+       CONSENT LETTER — version label: CONSENT_VERSION in fet-common.js
+       Base: "Consent Form", Version 4, 3 March 2026 (HiREB project 18060).
+       Sentences marked ADAPTED / ADDED / REMOVED differ from that version because
+       this website is not LimeSurvey / SONA. They are a DRAFT and need ethics approval.
+       ============================================================ -->
+  <article class="letter" id="letter" lang="en" dir="ltr">
+    <h2>Interaction between temperament and aspects of personal environment: A pilot and validation study of the SEP-STQ questionnaire</h2>
+    <!-- ADAPTED: the approved letter also lists the student investigators and their e-mail addresses; left out here because this page is public -->
+    <p class="who"><strong>Local Principal Investigator:</strong> Dr. Irina Trofimova, Department of Psychiatry and Behavioral Neurosciences, McMaster University, Hamilton, ON, Canada. E-mail: trofimi@mcmaster.ca</p>
+
+    <h3>Purpose of the Study</h3>
+    <p>We are inviting you to participate in our survey-based study to investigate the relation between an individual's temperament and the environment they construct around themselves. The aim of this research is to pilot and validate a novel questionnaire (SEP-STQ) that assesses both temperament and personal environment.</p>
+
+    <h3>Procedures involved in the Research</h3>
+    <!-- ADAPTED: last sentence replaces the "Resume Later" button of LimeSurvey -->
+    <p>If you choose to participate in this study, you will be directed to an online survey on the next page. This survey will include a demographics section, as well as a section assessing surrounding environment, and a section assessing temperament. The entire study should take approximately 40 minutes to complete, will be completely anonymous, and you will be able to withdraw from the study at any point before submission. You may also stop at any point before submission and continue later, on the same or another device, by entering the nickname you choose and your date of birth.</p>
+
+    <h3>Potential Harms, Risks or Discomforts</h3>
+    <!-- ADAPTED: last sentence replaces the sentence about the encrypted LimeSurvey McMaster server -->
+    <p>This is a low-risk study. However, there is a small risk that you may feel uncomfortable when answering some of the survey questions (e.g. medical and psychiatric history, weight, gender). These questions are optional and you do not need to answer them to participate. You may also withdraw from the study at any point before submission, thereby withdrawing your consent to participate. If this is the case, you will not be penalized, and your data will subsequently be destroyed. There is also a small risk of a loss of privacy in the event of a data breach. All efforts will be made to keep participant data confidential. Your survey responses are and will remain anonymous. Additionally, data will be securely stored and only accessed by the members of the research team. The answers are stored in a Google Sheets file with restricted access, which only members of the research team can open.</p>
+    <p>After writing up the study, we plan on uploading the data, which is completely anonymous, to an open public database to support Open Science and future research.</p>
+
+    <h3>Potential Benefits</h3>
+    <p>We hope that the results of this study will help clarify the relations between temperament, surrounding environment, and mental health. Such knowledge could help professionals in more precise treatment by directing attention to key environmental features, the manipulation of which could prove pivotal in therapy.</p>
+
+    <h3>Confidentiality</h3>
+    <!-- ADAPTED + ADDED: sentences 3–5 replace the LimeSurvey 10-digit ID and encryption sentences.
+         REMOVED: the sentences about automatic course credit on SONA. -->
+    <p>Your participation in this study is confidential. Your survey answers will be completely anonymous and your name and any other directly identifying information will not be collected. Your answers are stored under a participant ID that this website creates automatically and under a 10-character nickname that you choose yourself (please do not use your real name). You will be asked for your date of birth; together with your nickname it lets you continue later. No e-mail address or phone number is asked for, and IP addresses are not stored with your answers.</p>
+    <p>However, through the combination of demographic variables (e.g., gender, age, ethnicity), it may be possible to identify some participants. Please keep this in mind when deciding whether you want to participate.</p>
+    <p><strong>Legally Required Disclosure.</strong> I will protect your privacy as outlined above. If legal authorities request the information you have provided, you authorize such access by participating in this study.</p>
+    <p>By participating in this study you do not waive any rights to which you may be entitled under the law.</p>
+    <p>For the purposes of ensuring proper monitoring of the research study, it is possible that representatives of the Hamilton Integrated REB (HiREB), this institution, and affiliated sites may consult your original (identifiable) research data to check that the information collected for the study is correct and follows proper laws and guidelines. By participating in this study, you authorize such access.</p>
+
+    <h3>Participation and Withdrawal</h3>
+    <p>Your participation in this study is voluntary. If you decide to be part of the study, you can decide to withdraw from the study at any point while completing the survey by clicking “Exit and clear survey” at the top of the survey window. Clicking “Exit and clear survey” will wipe all of your data. However, once your survey responses have been submitted, you will no longer be able to withdraw from the study as your responses will be anonymous.</p>
+
+    <h3>Information about the Study Results</h3>
+    <p>We expect to have this study written up by approximately December, 2030. If you would like to receive a brief overview of the findings, please email trofimi@mcmaster.ca and use the following subject heading: "Request for overview of findings for Temperament and Specialized Extended Phenotype study".</p>
+
+    <h3>Questions about the Study</h3>
+    <p>If you have questions or need more information about the study itself, please contact Irina Trofimova at trofimi@mcmaster.ca</p>
+
+    <h3>HiREB Statement</h3>
+    <p>This study has been reviewed by the Hamilton Integrated Research Ethics Board (HiREB). The HiREB is responsible for ensuring that participants are informed of the risks associated with the research, and that participants are free to decide if participation is right for them. If you have any questions about your rights as a research participant, please call the Office of the Chair, HiREB, at 905.521.2100 x 42013.</p>
+  </article>
+
+  <section class="agree" lang="en" dir="ltr" aria-labelledby="agreeHead">
+    <h3 id="agreeHead">Consent</h3>
+    <ol>
+      <li>I have read the information presented in the information letter about a study being conducted by Irina Trofimova of McMaster University.</li>
+      <li>I have had the opportunity to ask questions about my involvement in this study and to receive additional details I requested.</li>
+      <li>I understand that if I agree to participate in this study, I may withdraw anytime before submission by clicking “Exit and clear survey,” but not after I submit my responses because they will be anonymous.</li>
+      <!-- ADAPTED: the approved letter says: by clicking “Next” -->
+      <li>I understand that by clicking “I agree,” I indicate agreement to the above and consent to participating in the study.</li>
+    </ol>
+    <div class="actions" id="cActions">
+      <button type="button" class="btn" id="cDecline">I do not agree</button>
+      <button type="button" class="btn primary" id="cAgree">I agree</button>
+    </div>
+    <p class="small" id="cSmall">Nothing is saved unless you agree.</p>
+  </section>
+</main>
+
+<script src="fet-common.js"></script>
+<script>
+// Page texts. The consent letter itself stays in English (the language it was approved in).
+const C_T = {
+  en:{ kicker:'Before you begin', title:'Informed consent', note:'', agree:'I agree', decline:'I do not agree', small:'Nothing is saved unless you agree.', home:'← FET Home' },
+  fa:{ kicker:'پیش از شروع', title:'رضایت آگاهانه', note:'متن رضایت‌نامه به زبان انگلیسی است.', agree:'موافقم', decline:'موافق نیستم', small:'تا وقتی موافقت نکنید چیزی ذخیره نمی‌شود.', home:'← خانه FET' },
+  ar:{ kicker:'قبل أن تبدأ', title:'الموافقة المستنيرة', note:'نص الموافقة أدناه باللغة الإنجليزية.', agree:'أوافق', decline:'لا أوافق', small:'لن يُحفظ أي شيء ما لم توافق.', home:'← الرئيسية FET' },
+  ru:{ kicker:'Прежде чем начать', title:'Информированное согласие', note:'Текст согласия ниже приведён на английском языке.', agree:'Я согласен / согласна', decline:'Я не согласен / не согласна', small:'Ничего не сохраняется, пока вы не дадите согласие.', home:'← FET Главная' }
+};
+const C_LANGS = Object.keys(C_T);
+const $ = id => document.getElementById(id);
+
+// Language: from the address (?lang=fa), else the one used before in this browser, else English
+let lang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+if(!C_LANGS.includes(lang)){ const p = getParticipant(); lang = (p && C_LANGS.includes(p.lang)) ? p.lang : 'en'; }
+
+function paint(){
+  const t = C_T[lang];
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('dir', (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr');
+  $('cKicker').textContent = t.kicker;
+  $('cTitle').textContent = t.title;
+  $('cLangNote').textContent = t.note; $('cLangNote').hidden = !t.note;
+  $('cAgree').textContent = t.agree;
+  $('cDecline').textContent = t.decline;
+  $('cSmall').textContent = t.small;
+  $('backLink').textContent = t.home;
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+}
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; paint(); }));
+
+$('cAgree').addEventListener('click', () => {
+  fetGiveConsent(lang);                                   // kept in this browser; sent to the sheet with the nickname
+  location.href = 'participant-info.html?lang=' + encodeURIComponent(lang);
+});
+$('cDecline').addEventListener('click', () => { location.href = 'index.html'; });
+
+$('cDraft').hidden = !CONSENT_IS_DRAFT;
+paint();
+fetInitTheme();
+</script>
+</body>
+</html>

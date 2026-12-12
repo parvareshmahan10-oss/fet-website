@@ -143,16 +143,6 @@ textarea.fi{resize:vertical;min-height:72px}
 .number1-note{font-size:.8rem;color:var(--muted);margin-top:.9rem;font-style:italic}
 
 /* CONSENT */
-.consent-box{border:2px solid var(--line2);border-radius:14px;padding:1.3rem 1.4rem;background:rgba(42,102,68,.04)}
-.consent-title{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.8rem}
-[dir=rtl] .consent-title{letter-spacing:0;font-family:'Vazirmatn','Noto Sans Arabic',sans-serif;font-size:.84rem}
-.consent-items{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.2rem}
-.consent-item{display:flex;gap:.65rem;align-items:flex-start;cursor:pointer}
-.consent-check{width:18px;height:18px;border:2px solid var(--line2);border-radius:5px;flex-shrink:0;margin-top:.1rem;transition:.2s;display:flex;align-items:center;justify-content:center}
-.consent-item.chk .consent-check{background:var(--accent);border-color:var(--accent)}
-.consent-item.chk .consent-check::after{content:"✓";color:#fff;font-size:.7rem;font-weight:900}
-.consent-text{font-size:.9rem;color:var(--ink);line-height:1.5}
-[dir=rtl] .consent-text{font-family:'Vazirmatn','Noto Sans Arabic',sans-serif;font-size:.93rem}
 .sig-grid{display:grid;grid-template-columns:2fr 1fr 2fr;gap:.85rem;margin-top:1rem}
 .sig-field{display:flex;flex-direction:column;gap:.3rem}
 .sig-lbl{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -208,7 +198,7 @@ textarea.fi{resize:vertical;min-height:72px}
   .fg,.fg3,.fg4{grid-template-columns:1fr}.full{grid-column:1}
   .concern-cols{grid-template-columns:1fr 1fr}
   .sig-grid{grid-template-columns:1fr}
-  .page-wrap{padding:4rem 1rem 3rem}
+  .page-wrap{padding:5.6rem 1rem 3rem}   /* room for the two rows of fixed buttons at the top */
 }
 
 /* ── LANG MULTI-SELECT ── */
@@ -1117,25 +1107,12 @@ html,body{overflow-x:hidden;max-width:100%}
     </div>
   </div>
 
-  <!-- S7: INFORMED CONSENT -->
-  <div class="fsec">
-    <div class="sec-head" id="s7h">Informed Consent</div>
-    <div class="consent-box">
-
-      <p style="font-size:.82rem;color:var(--muted);margin-bottom:.9rem;line-height:1.6" id="consentIntro">By signing this consent form, I understand and confirm that:</p>
-      <div class="consent-items" id="consentItems">
-        <!-- built by JS -->
-      </div>
-
-    </div>
-  </div>
-
   <div class="submit-wrap">
     <button class="submit-btn" onclick="saveAndProceed()">
       <span id="submitTxt">Save &amp; Continue to Assessments</span>
       <span>→</span>
     </button>
-    <p class="submit-note" id="submitNote">Saved locally in your browser. Auto-linked to both STQ-77 and SEP-STQ. Filling this once is enough.</p>
+    <p class="submit-note" id="submitNote">Filled once — linked to both STQ-77 and SEP-STQ.</p>
   </div>
 </div>
 </div>
@@ -1197,11 +1174,6 @@ const CONCERNS = {
   }
 };
 
-const CONSENT_ITEMS = {
-  en: ['All my questions have been answered','I understand the information within the Debriefing form','I will fill out the demographic form and temperament questionnaire, either in-person or online'],
-  fa: ['به تمام سؤالاتم پاسخ داده شده','اطلاعات فرم توضیحات را درک کرده‌ام','فرم دموگرافیک و پرسشنامه تمپرامنت را به‌صورت حضوری یا آنلاین پر خواهم کرد'],
-  ar: ['تمت الإجابة على جميع أسئلتي','أفهم المعلومات الواردة في نموذج الإفصاح','سأملأ النموذج الديموغرافي واستبيان المزاج، سواء شخصيًا أو عبر الإنترنت']
-};
 
 // ─── TRANSLATIONS ───
 const T = {
@@ -1212,11 +1184,9 @@ const T = {
     s1:'Personal', s2:'Family Background', s3:'Health Information',
     s4:'Family Medical History', s4sub:'Major illnesses and psychiatric disorders in close family members:',
     s5:'Functional Activities', s6:'Psychological Concerns',
-    s7:'Informed Consent to Participate in a Study',
     concernNote:'Please check all that apply. Then identify your <strong>Number 1 problem</strong> below.',
-    consentTitle:'Title of the Study:', consentIntro:'By signing this consent form, I understand and confirm that:',
     submitTxt:'Save & Continue to Assessments',
-    submitNote:'Saved locally in your browser. Auto-linked to both STQ-77 and SEP-STQ.',
+    submitNote:'Filled once — linked to both STQ-77 and SEP-STQ.',
     doneTitle:'Ready to<br><em>Begin</em>',
     doneBody:'Participant information saved. Take either assessment — your background will be included automatically.',
     doneSTQ:'Take the STQ-77 →', doneSEP:'Take the SEP-STQ →',
@@ -1236,11 +1206,9 @@ const T = {
     s1:'اطلاعات شخصی', s2:'پس‌زمینه خانوادگی', s3:'اطلاعات سلامتی',
     s4:'سابقه پزشکی خانوادگی', s4sub:'بیماری‌های اصلی و اختلالات روانپزشکی در اعضای نزدیک خانواده:',
     s5:'فعالیت‌های عملکردی', s6:'نگرانی‌های روان‌شناختی',
-    s7:'رضایت آگاهانه برای شرکت در مطالعه',
     concernNote:'لطفاً همه مواردی را که صدق می‌کند علامت بزنید. سپس <strong>مشکل شماره ۱</strong> خود را مشخص کنید.',
-    consentTitle:'عنوان مطالعه:', consentIntro:'با امضای این فرم رضایت، تأیید می‌کنم که:',
     submitTxt:'ذخیره و ادامه به ارزیابی‌ها',
-    submitNote:'در مرورگر شما ذخیره می‌شود. به‌طور خودکار با هر دو پرسشنامه مرتبط می‌شود.',
+    submitNote:'یک بار پر می‌شود و به هر دو پرسشنامه مرتبط می‌شود.',
     doneTitle:'آماده <em>شروع</em>',
     doneBody:'اطلاعات شرکت‌کننده ذخیره شد. هر یک از ارزیابی‌ها را انتخاب کنید — پس‌زمینه شما به‌طور خودکار لحاظ می‌شود.',
     doneSTQ:'← شروع STQ-77', doneSEP:'← شروع SEP-STQ',
@@ -1260,11 +1228,9 @@ const T = {
     s1:'المعلومات الشخصية', s2:'الخلفية العائلية', s3:'المعلومات الصحية',
     s4:'التاريخ الطبي العائلي', s4sub:'الأمراض الرئيسية والاضطرابات النفسية في أفراد الأسرة المقربين:',
     s5:'الأنشطة الوظيفية', s6:'المخاوف النفسية',
-    s7:'موافقة مستنيرة للمشاركة في الدراسة',
     concernNote:'يرجى تحديد كل ما ينطبق عليك، ثم حدد <strong>مشكلتك الأولى</strong> أدناه.',
-    consentTitle:'عنوان الدراسة:', consentIntro:'بتوقيعي على نموذج الموافقة هذا، أفهم وأؤكد ما يلي:',
     submitTxt:'حفظ والمتابعة إلى التقييمات',
-    submitNote:'محفوظ محليًا في متصفحك. يُربط تلقائيًا بكلا الاستبيانين.',
+    submitNote:'يُملأ مرة واحدة ويُربط بكلا الاستبيانين.',
     doneTitle:'جاهز <em>للبدء</em>',
     doneBody:'تم حفظ معلومات المشارك. اختر أي تقييم — ستُدرج خلفيتك تلقائيًا.',
     doneSTQ:'← إجراء STQ-77', doneSEP:'← إجراء SEP-STQ',
@@ -1285,11 +1251,9 @@ const T = {
     s1:'Личная информация', s2:'Семейный анамнез', s3:'Сведения о здоровье',
     s4:'Семейная медицинская история', s4sub:'Основные заболевания и психиатрические расстройства у ближайших родственников:',
     s5:'Функциональная активность', s6:'Психологические проблемы',
-    s7:'Информированное согласие на участие в исследовании',
     concernNote:'Отметьте всё, что относится к вам. Затем укажите <strong>проблему № 1</strong> ниже.',
-    consentTitle:'Название исследования:', consentIntro:'Подписывая эту форму согласия, я понимаю и подтверждаю, что:',
     submitTxt:'Сохранить и перейти к оценкам',
-    submitNote:'Сохраняется локально в вашем браузере. Автоматически применяется к обоим анкетам.',
+    submitNote:'Заполняется один раз и применяется к обеим анкетам.',
     doneTitle:'Готово к <em>началу</em>',
     doneBody:'Информация об участнике сохранена. Пройдите любую оценку — ваш анамнез будет включён автоматически.',
     doneSTQ:'Пройти STQ-77 →', doneSEP:'Пройти SEP-STQ →',
@@ -1321,7 +1285,6 @@ const FIDS = [
 let lang = 'en';
 const radioState = { gender: '', hand: '' };
 const checkedConcerns = new Set();
-const checkedConsent = new Set();
 
 function getSaved(){ try{ const r=localStorage.getItem(PARTICIPANT_KEY); return r?JSON.parse(r):null; }catch(e){return null;} }
 
@@ -1431,9 +1394,10 @@ async function checkOrClaim(){
       else showTaken(r.suggestion);
       return false;
     }
-    const r = await apiPost({ form:'NICK_CLAIM', nickname:n, dob:d, participantID:pid, deviceId:getDeviceId(), lang });
+    const r = await apiPost({ form:'NICK_CLAIM', nickname:n, dob:d, participantID:pid, deviceId:getDeviceId(), lang, consent:fetConsent() });
     if(seq !== _nickSeq) return;
     if(r.ok){ setClaim(n, d); setNickStatus('ok', escHTML(NT().claimed)); scheduleServerProgress(); return true; }
+    if(r.status === 'no_consent'){ fetNeedConsent(lang) || location.replace('consent.html?lang=' + lang); return false; }
     if(r.status === 'taken') showTaken(r.suggestion);
     else if(r.status === 'locked') setNickStatus('bad', escHTML(NT().locked));
     else setNickStatus('bad', escHTML(NT().net));
@@ -1487,7 +1451,7 @@ async function doResume(){
   const btn = document.getElementById('resumeGo'); btn.disabled = true;
   show('wait', t.rWait);
   try{
-    const r = await apiPost({ form:'RESUME', nickname:n, dob:d });
+    const r = await apiPost({ form:'RESUME', nickname:n, dob:d, deviceId:getDeviceId() });
     if(!r.ok){ show('bad', r.status === 'too_many' ? t.rTooMany : t.rNotFound); btn.disabled = false; return; }
     applyResume(r, d);
   }catch(e){ show('bad', t.net); btn.disabled = false; }
@@ -1523,6 +1487,7 @@ function applyResume(r, dob){
 }
 
 function startForm(l){
+  if(fetNeedConsent(l)) return;          // consent page first (consent.html)
   lang = l;
   // Generate or restore participantID
   const existingSaved = getSaved();
@@ -1561,6 +1526,7 @@ function startForm(l){
     localStorage.setItem(PARTICIPANT_KEY, JSON.stringify(existing));
   } catch(e){}
 
+  fetExit.mount(l);
   const t = T[l];
   document.documentElement.setAttribute('lang', l);
   document.documentElement.setAttribute('dir', t.dir);
@@ -1568,7 +1534,6 @@ function startForm(l){
   document.getElementById('mainWrap').style.display = 'flex';
   applyTranslations();
   buildConcerns();
-  buildConsent();
   attachAutosave();
   updateProgress();
   initNickUI();
@@ -1590,7 +1555,6 @@ function useSaved(){
   document.getElementById('mainWrap').style.display = 'flex';
   applyTranslations();
   buildConcerns();
-  buildConsent();
   fillFromSaved(saved);
   attachAutosave();
   updateProgress();
@@ -1623,8 +1587,7 @@ function fillFromSaved(saved){
   else if(d.children !== undefined) restoreChildren(d.children);
   updateCycleVisibility();
   (saved.concerns||[]).forEach(i=>checkedConcerns.add(i));
-  (saved.consent||[]).forEach(i=>checkedConsent.add(i));
-  buildConcerns(); buildConsent();
+  buildConcerns();
   setTimeout(onNickInput, 0);
 }
 
@@ -1645,7 +1608,7 @@ function autosave(){
     ...existing,
     lang, radioState, data,
     participantID,
-    concerns:[...checkedConcerns], consent:[...checkedConsent],
+    concerns:[...checkedConcerns],
     savedAt: Date.now()
   }));
   updateProgress();
@@ -1704,20 +1667,6 @@ function buildConcerns(){
   });
 }
 
-// ─── BUILD CONSENT ───
-function buildConsent(){
-  const container = document.getElementById('consentItems');
-  if(!container) return;
-  const items = CONSENT_ITEMS[lang] || CONSENT_ITEMS.en;
-  container.innerHTML = '';
-  items.forEach((item, i)=>{
-    const div = document.createElement('div');
-    div.className='consent-item'+(checkedConsent.has(i)?' chk':'');
-    div.innerHTML=`<div class="consent-check"></div><span class="consent-text">${i+1}. ${item}</span>`;
-    div.onclick=()=>{ checkedConsent.has(i)?checkedConsent.delete(i):checkedConsent.add(i); div.classList.toggle('chk'); autosave(); };
-    container.appendChild(div);
-  });
-}
 
 // ─── TRANSLATIONS ───
 // ─── LABEL MAP (all field labels, all 3 languages) ───
@@ -1918,13 +1867,11 @@ function applyTranslations(){
   document.getElementById('backLink').textContent = t.backLink;
 
   // Section headings
-  ['s1h','s2h','s3h','s4h','s5h','s6h','s7h'].forEach((id,i)=>{
+  ['s1h','s2h','s3h','s4h','s5h','s6h'].forEach((id,i)=>{
     const el=document.getElementById(id); if(el) el.textContent=t['s'+(i+1)];
   });
   const s4sub=document.getElementById('s4sub'); if(s4sub) s4sub.textContent=t.s4sub;
   const cn=document.getElementById('concernNote'); if(cn) cn.innerHTML=t.concernNote;
-  const ct=document.getElementById('consentTitle'); if(ct) ct.textContent=t.consentTitle;
-  const ci=document.getElementById('consentIntro'); if(ci) ci.textContent=t.consentIntro;
   document.getElementById('submitTxt').textContent=t.submitTxt;
   document.getElementById('submitNote').textContent=t.submitNote;
 
@@ -2126,6 +2073,7 @@ function submitPart1ToSheets(){
     data: saved.data || {},
     concerns: saved.concerns || [],
     deviceId: getDeviceId(),
+    consent: fetConsent(),
     submittedAt: new Date().toISOString()
   };
   apiBeacon(payload);
@@ -2162,6 +2110,7 @@ async function saveAndProceed(){
     if(!_old || _old.participantID !== pid){ localStorage.removeItem('stq77_progress'); localStorage.removeItem('sep_stq_progress'); }
     localStorage.setItem('fet_active_session', JSON.stringify({ participantID: pid, lang }));
     localStorage.removeItem(PARTICIPANT_KEY);
+    localStorage.removeItem('fet_consent');
     // New participant on this device → don't leave the previous person's results behind
     ['fet_stq77_result','fet_sep_result'].forEach(k=>{
       const r=JSON.parse(localStorage.getItem(k)||'null');
@@ -2449,6 +2398,11 @@ function updateCycleVisibility(){
 // ─── INIT ───
 (function init(){
   const saved = getSaved();
+
+  // A new visitor, or one with a half-filled Part 1, must have agreed on the consent page.
+  // (After Part 1 is submitted the record is in the sheet; this page then only offers "continue".)
+  const _step = fetJourney().step;
+  if((_step === 'none' || _step === 'info') && fetNeedConsent(URL_LANG)) return;
 
   // If already filled AND we have a return URL → skip straight to the assessment
   if(!DEV_MODE && saved && saved.data && saved.data.nickname && RETURN_URL){
